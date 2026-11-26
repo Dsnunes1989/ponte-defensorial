@@ -1,0 +1,853 @@
+[
+  {
+    "uf": "AC",
+    "name": "Acre",
+    "contacts": [
+      {
+        "email": "coordenacao.criminal@ac.def.br",
+        "title": "Coordenação Criminal",
+        "note": "Justiça estadual do Acre. A coordenação abrange a matéria criminal, inclusive a execução. Confira o fluxo interestadual antes de enviar documentos.",
+        "source": "https://defensoria.ac.def.br/institucional/NucleoCriminal",
+        "purposes": [
+          "processo",
+          "preso",
+          "execucao",
+          "outro",
+          "localizar"
+        ],
+        "recommend": [
+          "processo",
+          "execucao",
+          "preso"
+        ]
+      }
+    ],
+    "portal": "https://defensoria.ac.def.br/",
+    "integrated": {
+      "emails": [
+        "peticionamentointegrado.dpeac@gmail.com"
+      ]
+    }
+  },
+  {
+    "uf": "AL",
+    "name": "Alagoas",
+    "contacts": [
+      {
+        "title": "Sede de Maceió",
+        "email": "atendimentodpe@al.def.br",
+        "source": "https://alagoasdigital.al.gov.br/unidade-de-atendimento/1144",
+        "note": "Orientação geral para identificar a unidade responsável.",
+        "purposes": [],
+        "recommend": []
+      }
+    ],
+    "portal": "https://defensoria.al.def.br/",
+    "integrated": {
+      "emails": [
+        "gabinete@al.def.br",
+        "dpal.gabinete@gmail.com"
+      ]
+    }
+  },
+  {
+    "uf": "AM",
+    "name": "Amazonas",
+    "contacts": [
+      {
+        "title": "Orientações sobre os serviços",
+        "email": "faleconosco@defensoria.am.def.br",
+        "source": "https://defensoria.am.def.br/wp-content/uploads/2024/05/Carta-de-Servicos-ao-Cidadao-DPE-AM-08.05.2024.pdf",
+        "note": "Canal geral da Carta de Serviços para localizar o atendimento.",
+        "purposes": [],
+        "recommend": []
+      }
+    ],
+    "portal": "https://defensoria.am.def.br/",
+    "integrated": {
+      "emails": [
+        "gabinete@defensoria.am.def.br",
+        "corregedoriadpe@defensoria.am.def.br"
+      ]
+    }
+  },
+  {
+    "uf": "AP",
+    "name": "Amapá",
+    "contacts": [],
+    "portal": "https://defensoria.ap.def.br/",
+    "integrated": {
+      "emails": [
+        "peticionamentointegrado.dpeap@gmail.com"
+      ]
+    }
+  },
+  {
+    "uf": "BA",
+    "name": "Bahia",
+    "contacts": [
+      {
+        "email": "coordenacao.criminal@defensoria.ba.def.br",
+        "title": "Coordenação Criminal",
+        "note": "Capital · organograma de 2025. Para o interior, confirme a unidade responsável.",
+        "source": "https://www.defensoria.ba.def.br/wp-content/uploads/2025/09/organograma-capital-editado.pdf",
+        "purposes": [
+          "processo",
+          "preso",
+          "outro",
+          "localizar"
+        ],
+        "recommend": []
+      }
+    ],
+    "portal": "https://www.defensoria.ba.def.br/",
+    "integrated": {
+      "emails": [
+        "pet.ba.integrado@defensoria.ba.def.br"
+      ]
+    }
+  },
+  {
+    "uf": "CE",
+    "name": "Ceará",
+    "contacts": [
+      {
+        "email": "nuapp.aldeota@defensoria.ce.def.br",
+        "title": "NUAPP · presos provisórios de Fortaleza",
+        "source": "https://www.tjce.jus.br/gmf/enderecos-de-atendimento/",
+        "note": "Atendimento a presos provisórios na capital. Para o interior, consulte o núcleo da comarca.",
+        "purposes": [
+          "preso",
+          "processo",
+          "copia"
+        ],
+        "recommend": []
+      },
+      {
+        "title": "NUDEP · documentação em Fortaleza",
+        "email": "nudep@defensoria.ce.def.br",
+        "source": "https://www.defensoria.ce.def.br/informacoes-ao-cidadao/quais-documentos-levar/documentacao-para-peticoes-criminais/atendimento-no-sistema-prisional/",
+        "note": "Recebe documentação. A DPE-CE indica teleatendimento para consultas processuais.",
+        "purposes": [],
+        "recommend": []
+      }
+    ],
+    "portal": "https://www.defensoria.ce.def.br/",
+    "guidance": {
+      "text": "Em Fortaleza, o NUDEP recebe documentação por e-mail. Para consultar um processo, a DPE-CE indica o teleatendimento.",
+      "source": "https://www.defensoria.ce.def.br/informacoes-ao-cidadao/quais-documentos-levar/documentacao-para-peticoes-criminais/atendimento-no-sistema-prisional/",
+      "label": "Consultar orientações da DPE-CE"
+    },
+    "integrated": {
+      "emails": [
+        "peticionamentointegrado@defensoria.ce.def.br"
+      ]
+    }
+  },
+  {
+    "uf": "DF",
+    "name": "Distrito Federal",
+    "contacts": [],
+    "portal": "https://www.defensoria.df.gov.br/",
+    "integrated": {
+      "emails": [
+        "peticionamentointegrado@defensoria.df.gov.br"
+      ]
+    }
+  },
+  {
+    "uf": "ES",
+    "name": "Espírito Santo",
+    "contacts": [
+      {
+        "email": "coordenacaopenal@defensoria.es.def.br",
+        "title": "Coordenação Penal",
+        "note": "Coordenação penal estadual. Para cada processo ou atendimento, confirme a unidade responsável.",
+        "source": "https://www.defensoria.es.def.br/institucional/contatos-uteis/",
+        "purposes": [
+          "processo",
+          "preso",
+          "outro",
+          "localizar"
+        ],
+        "recommend": [
+          "processo"
+        ]
+      },
+      {
+        "email": "coordenacaoep@defensoria.es.def.br",
+        "title": "Coordenação de Execução Penal",
+        "source": "https://www.defensoria.es.def.br/institucional/contatos-uteis/",
+        "purposes": [
+          "execucao",
+          "preso",
+          "localizar"
+        ],
+        "recommend": [
+          "execucao"
+        ],
+        "note": "Coordenação estadual de execução penal. Confirme o órgão de atuação para providências no processo."
+      }
+    ],
+    "portal": "https://www.defensoria.es.def.br/",
+    "integrated": {
+      "emails": [
+        "peticionamentointegrado@defensoria.es.def.br"
+      ]
+    }
+  },
+  {
+    "uf": "GO",
+    "name": "Goiás",
+    "contacts": [
+      {
+        "email": "nesc@defensoria.go.def.br",
+        "title": "NESC · situação carcerária e política criminal",
+        "source": "https://www2.defensoria.go.def.br/institucional/nucleo-especializado-em-situacao-carceraria-e-politica-criminal/sobre?submenu=46",
+        "note": "Apoio em violações de direitos no cárcere. Ênfase coletiva e atuação individual subsidiária. Selecione quando houver essa questão específica.",
+        "purposes": [
+          "preso",
+          "outro",
+          "localizar"
+        ],
+        "recommend": []
+      }
+    ],
+    "portal": "https://www2.defensoria.go.def.br/",
+    "integrated": {
+      "emails": [
+        "peticionamento-integrado@defensoria.go.def.br"
+      ],
+      "source": "https://www2.defensoria.go.def.br/assets/peticionamento-integrado/Peticionamento-Integrado-ORIENTACOES-EXTERNAS-atualizada.pdf",
+      "note": "A caixa atende dúvidas. A DPE-GO orienta a enviar peças e pedidos de cópias pelo Sistema Integrador das Defensorias Públicas (SID)."
+    }
+  },
+  {
+    "uf": "MA",
+    "name": "Maranhão",
+    "contacts": [
+      {
+        "email": "crc@ma.def.br",
+        "title": "Central de Relacionamento com o Cidadão",
+        "source": "https://defensoria.ma.def.br/dpema/index.php/Publicacoes/centralderelacionamento",
+        "note": "Triagem e consulta de andamento nos sistemas da instituição. Para obter peças sigilosas, confirme o contato do órgão de atuação.",
+        "purposes": [
+          "processo",
+          "localizar"
+        ],
+        "recommend": []
+      },
+      {
+        "email": "coordenacaonep@ma.def.br",
+        "title": "Núcleo de Execução Penal de São Luís",
+        "source": "https://defensoria.ma.def.br/dpema/index.php/Publicacoes/downloadDocumento?nomeArquivo=ea4ef20416f3c8535a194027105464f7.pdf&nomeConteudo=PREG%C3%83O+ELETR%C3%94NICO+N%C2%BA+019%2F2021+-+DPE%2FMA%27%2C+%27315%27%2C%278%27%2C+%27ea4ef20416f3c8535a194027105464f7.pdf",
+        "note": "Coordenação de São Luís. O endereço consta de documento administrativo de 2021. Confirme a caixa com o núcleo antes de encaminhar dados.",
+        "purposes": [],
+        "recommend": []
+      }
+    ],
+    "portal": "https://defensoria.ma.def.br/",
+    "guidance": {
+      "source": "https://defensoria.ma.def.br/dpema/portal/atendimento/atendimento-sao-luis",
+      "label": "Ver os contatos atuais de São Luís",
+      "text": "Para confirmar a unidade de execução penal da capital, o diretório estadual informa (98) 2055-3064 e (98) 99241-9664."
+    },
+    "integrated": {
+      "emails": [
+        "peticionamentointegrado@ma.def.br"
+      ]
+    }
+  },
+  {
+    "uf": "MG",
+    "name": "Minas Gerais",
+    "contacts": [
+      {
+        "email": "sapcriminal@defensoria.mg.def.br",
+        "title": "Atendimento criminal de 1ª instância — capital",
+        "note": "Belo Horizonte · 1ª instância. Varas criminais, júri e auditoria militar.",
+        "source": "https://dev-f.portal.mg.def.br/contatos-para-o-atendimento/",
+        "purposes": [
+          "processo",
+          "outro",
+          "copia"
+        ],
+        "recommend": []
+      },
+      {
+        "email": "desits.criminal@defensoria.mg.def.br",
+        "title": "Urgências criminais de 2ª instância — capital",
+        "note": "Belo Horizonte · apenas urgências criminais de 2ª instância.",
+        "source": "https://dev-f.portal.mg.def.br/contatos-para-o-atendimento/",
+        "purposes": [
+          "processo",
+          "outro",
+          "copia"
+        ],
+        "recommend": []
+      },
+      {
+        "title": "Coordenadoria Estratégica do Sistema Prisional",
+        "email": "cesp@defensoria.mg.def.br",
+        "source": "https://defensoria.mg.def.br/recesso-forense-20-de-dezembro-de-2024-a-6-de-janeiro-de-2025/",
+        "note": "Uso documentado no recesso de 20/12/2024 a 06/01/2025, em execução penal nas comarcas sem plantão próprio. Confirme o fluxo atual.",
+        "purposes": [],
+        "recommend": []
+      }
+    ],
+    "portal": "https://defensoria.mg.def.br/",
+    "integrated": {
+      "emails": [
+        "peticionamento.integrado@defensoria.mg.def.br"
+      ]
+    }
+  },
+  {
+    "uf": "MS",
+    "name": "Mato Grosso do Sul",
+    "contacts": [
+      {
+        "email": "nucrim@defensoria.ms.def.br",
+        "title": "Núcleo Institucional Criminal",
+        "note": "Núcleo de apoio institucional. Confirme se a solicitação integra suas atribuições.",
+        "source": "https://defensoria.ms.def.br/images/repositorio-dpgems/conteudo-nucleos/nucrim/informativos/INFORMATIVO%20-%2016%C2%AAed.%20-%20NUCRIM.pdf",
+        "purposes": [
+          "processo",
+          "preso",
+          "outro",
+          "localizar"
+        ],
+        "recommend": []
+      }
+    ],
+    "portal": "https://www.defensoria.ms.def.br/",
+    "integrated": {
+      "emails": [
+        "peticionamentointegrado@defensoria.ms.def.br"
+      ]
+    }
+  },
+  {
+    "uf": "MT",
+    "name": "Mato Grosso",
+    "contacts": [
+      {
+        "email": "cmprisoes@dp.mt.gov.br",
+        "title": "Comunicação de impedimento à soltura",
+        "note": "Uso específico previsto na IN 09/2026/GAB-SEJUS/MT para certidão negativa de cumprimento de alvará (art. 7º, § 4º).",
+        "source": "https://www.sinfra.mt.gov.br/documents/d/sejus/instrucao-normativa-n-09-2026-gab-sejus-que-institui-procedimentos-para-cumprimento-e-liberacao-de-pessoas-privadas-de-liberdade-1-pdf",
+        "purposes": [],
+        "recommend": []
+      }
+    ],
+    "portal": "https://www.defensoria.mt.def.br/",
+    "integrated": {
+      "emails": [
+        "peticionamentointegrado@dp.mt.gov.br"
+      ]
+    }
+  },
+  {
+    "uf": "PA",
+    "name": "Pará",
+    "contacts": [],
+    "portal": "https://defensoria.pa.def.br/localizar-defensorias",
+    "integrated": {
+      "emails": [
+        "peticionamentointegrado@defensoria.pa.def.br"
+      ]
+    }
+  },
+  {
+    "uf": "PB",
+    "name": "Paraíba",
+    "contacts": [
+      {
+        "email": "necep@defensoria.pb.def.br",
+        "title": "Coordenadoria de Atendimento da Execução Penal e Estabelecimentos Penais",
+        "note": "Núcleo de execução sediado em João Pessoa. Confirme a abrangência territorial.",
+        "source": "https://defensoria.pb.def.br/locais-de-atendimento-da-defensoria-publica/",
+        "purposes": [
+          "execucao",
+          "preso",
+          "copia"
+        ],
+        "recommend": []
+      }
+    ],
+    "portal": "https://defensoria.pb.def.br/",
+    "integrated": {
+      "emails": [
+        "peticionamentointegrado@defensoria.pb.def.br"
+      ]
+    }
+  },
+  {
+    "uf": "PE",
+    "name": "Pernambuco",
+    "contacts": [
+      {
+        "email": "nucleocriminalcapital@defensoria.pe.gov.br",
+        "title": "Núcleo Criminal da Capital",
+        "note": "Recife · núcleo criminal da capital. Para o interior, consulte a unidade da comarca.",
+        "source": "https://www.defensoria.pe.def.br/enderecos/capital/",
+        "purposes": [
+          "processo",
+          "preso",
+          "outro",
+          "localizar",
+          "copia"
+        ],
+        "recommend": []
+      },
+      {
+        "email": "execucoes.penais@defensoria.pe.gov.br",
+        "title": "Núcleo Especializado de Cidadania Criminal e Execução Penal",
+        "note": "Recife · execução penal. Use quando houver questão de execução abrangida pela unidade.",
+        "source": "https://www.defensoria.pe.def.br/enderecos/capital/",
+        "purposes": [
+          "execucao",
+          "preso",
+          "processo",
+          "localizar",
+          "copia"
+        ],
+        "recommend": []
+      }
+    ],
+    "portal": "https://www.defensoria.pe.def.br/",
+    "integrated": {
+      "emails": [
+        "peticionamentointegradodppe@gmail.com"
+      ]
+    }
+  },
+  {
+    "uf": "PI",
+    "name": "Piauí",
+    "contacts": [
+      {
+        "email": "diretoriacriminal@defensoria.pi.def.br",
+        "title": "Diretoria Criminal",
+        "note": "Notícia da ANADEP de 2020; confirmar atualização antes de usar.",
+        "source": "https://anadep.org.br/wtk/pagina/materia?id=46736",
+        "purposes": [
+          "processo",
+          "preso",
+          "outro"
+        ],
+        "recommend": []
+      }
+    ],
+    "portal": "https://www.defensoria.pi.def.br/",
+    "integrated": {
+      "emails": [
+        "peticionamentointegrado@defensoria.pi.def.br"
+      ]
+    }
+  },
+  {
+    "uf": "PR",
+    "name": "Paraná",
+    "contacts": [
+      {
+        "email": "nupep@defensoria.pr.def.br",
+        "title": "Núcleo da Política Criminal e Execução Penal",
+        "note": "Núcleo de apoio especializado em política criminal e execução. Consulte o fluxo para demandas individuais.",
+        "source": "https://www.defensoriapublica.pr.def.br/Pagina/Nucleo-da-Politica-Criminal-e-da-Execucao-Penal",
+        "purposes": [
+          "processo",
+          "preso",
+          "execucao",
+          "outro",
+          "localizar"
+        ],
+        "recommend": []
+      },
+      {
+        "title": "Setor de Execução Penal de Curitiba",
+        "email": "execucao.penal@defensoria.pr.def.br",
+        "source": "https://www.defensoriapublica.pr.def.br/sites/default/arquivos_restritos/files/documento/2026-09/edital_de_abertura_-_setembro-_graduacao_-_execucao_penal.docx_ass_-_estagio_defensoria_-_gdp.pdf",
+        "note": "A coordenação de Curitiba divulgou esta caixa em edital de estágio de 2026. Confirme o canal de atendimento antes de encaminhar documentos de um caso.",
+        "purposes": [],
+        "recommend": []
+      }
+    ],
+    "portal": "https://www.defensoriapublica.pr.def.br/",
+    "guidance": {
+      "text": "Em Curitiba e região metropolitana, a DPE-PR publica os canais de atendimento de execução penal por regime e localidade.",
+      "source": "https://www.defensoriapublica.pr.def.br/Pagina/Execucao-Penal-cumprimento-de-pena",
+      "label": "Consultar o atendimento de execução penal"
+    },
+    "integrated": {
+      "emails": [
+        "peticionamentointegrado@defensoria.pr.def.br"
+      ]
+    }
+  },
+  {
+    "uf": "RJ",
+    "name": "Rio de Janeiro",
+    "contacts": [
+      {
+        "email": "cocrim@defensoria.rj.def.br",
+        "title": "Coordenação Criminal",
+        "note": "Guia de acesso a sistemas · endereço citado em contexto de SEEU. Confirme o fluxo com a unidade.",
+        "source": "https://defensoria.rj.def.br/uploads/arquivos/fff57521b7f6499dbe566604f529fdc3.pdf",
+        "purposes": [],
+        "recommend": []
+      },
+      {
+        "title": "Coordenação do Núcleo do Sistema Penitenciário",
+        "email": "coordenacao.nuspen@defensoria.rj.def.br",
+        "source": "https://defensoria.rj.def.br/uploads/arquivos/52439a571bf643388f93e0ce31c5d7ee.pdf",
+        "note": "Execução e questões penitenciárias no fechado, semiaberto ou medida de segurança de internação. Para presos provisórios sem execução, somente questões penitenciárias.",
+        "purposes": [
+          "preso",
+          "execucao",
+          "localizar"
+        ],
+        "recommend": []
+      },
+      {
+        "title": "Central de audiência de custódia · Benfica",
+        "email": "custodia@defensoria.rj.def.br",
+        "source": "https://defensoria.rj.def.br/uploads/arquivos/52439a571bf643388f93e0ce31c5d7ee.pdf",
+        "note": "Para questões da audiência de custódia atendida por esta central. Confira na fonte a unidade e os horários.",
+        "purposes": [
+          "preso"
+        ],
+        "recommend": []
+      },
+      {
+        "title": "Central de audiência de custódia · Volta Redonda",
+        "email": "apfvoltaredonda@defensoria.rj.def.br",
+        "source": "https://defensoria.rj.def.br/uploads/arquivos/52439a571bf643388f93e0ce31c5d7ee.pdf",
+        "note": "Para questões da audiência de custódia atendida por esta central. Confira na fonte a unidade e os horários.",
+        "purposes": [
+          "preso"
+        ],
+        "recommend": []
+      },
+      {
+        "title": "Central de audiência de custódia · Campos dos Goytacazes",
+        "email": "apfcampos@defensoria.rj.def.br",
+        "source": "https://defensoria.rj.def.br/uploads/arquivos/52439a571bf643388f93e0ce31c5d7ee.pdf",
+        "note": "Para questões da audiência de custódia atendida por esta central. Confira na fonte a unidade e os horários.",
+        "purposes": [
+          "preso"
+        ],
+        "recommend": []
+      },
+      {
+        "title": "1ª DP de Execuções Penais · VEP da capital",
+        "email": "1dpexpen@defensoria.rj.def.br",
+        "source": "https://defensoria.rj.def.br/uploads/arquivos/52439a571bf643388f93e0ce31c5d7ee.pdf",
+        "note": "RG com final 1 ou 2, considerando o algarismo anterior ao dígito verificador. Atendimento da VEP em livramento condicional, regime aberto em PAD ou evasão. Para as demais hipóteses, consulte o guia.",
+        "purposes": [
+          "execucao",
+          "copia"
+        ],
+        "recommend": []
+      },
+      {
+        "title": "2ª DP de Execuções Penais · VEP da capital",
+        "email": "2dpexpen@defensoria.rj.def.br",
+        "source": "https://defensoria.rj.def.br/uploads/arquivos/52439a571bf643388f93e0ce31c5d7ee.pdf",
+        "note": "RG com final 3 ou 4, considerando o algarismo anterior ao dígito verificador. Atendimento da VEP em livramento condicional, regime aberto em PAD ou evasão. Para as demais hipóteses, consulte o guia.",
+        "purposes": [
+          "execucao",
+          "copia"
+        ],
+        "recommend": []
+      },
+      {
+        "title": "3ª DP de Execuções Penais · VEP da capital",
+        "email": "3dpexpen@defensoria.rj.def.br",
+        "source": "https://defensoria.rj.def.br/uploads/arquivos/52439a571bf643388f93e0ce31c5d7ee.pdf",
+        "note": "RG com final 5 ou 6, considerando o algarismo anterior ao dígito verificador. Atendimento da VEP em livramento condicional, regime aberto em PAD ou evasão. Para as demais hipóteses, consulte o guia.",
+        "purposes": [
+          "execucao",
+          "copia"
+        ],
+        "recommend": []
+      },
+      {
+        "title": "4ª DP de Execuções Penais · VEP da capital",
+        "email": "4dpexpen@defensoria.rj.def.br",
+        "source": "https://defensoria.rj.def.br/uploads/arquivos/52439a571bf643388f93e0ce31c5d7ee.pdf",
+        "note": "RG com final 7 ou 8, considerando o algarismo anterior ao dígito verificador. Atendimento da VEP em livramento condicional, regime aberto em PAD ou evasão. Para as demais hipóteses, consulte o guia.",
+        "purposes": [
+          "execucao",
+          "copia"
+        ],
+        "recommend": []
+      },
+      {
+        "title": "5ª DP de Execuções Penais · VEP da capital",
+        "email": "5dpexpen@defensoria.rj.def.br",
+        "source": "https://defensoria.rj.def.br/uploads/arquivos/52439a571bf643388f93e0ce31c5d7ee.pdf",
+        "note": "RG com final 9 ou 0, considerando o algarismo anterior ao dígito verificador. Atendimento da VEP em livramento condicional, regime aberto em PAD ou evasão. Para as demais hipóteses, consulte o guia.",
+        "purposes": [
+          "execucao",
+          "copia"
+        ],
+        "recommend": []
+      },
+      {
+        "title": "6ª DP de Execuções Penais · VEPEMA da capital",
+        "email": "6dpexpen@defensoria.rj.def.br",
+        "source": "https://defensoria.rj.def.br/uploads/arquivos/52439a571bf643388f93e0ce31c5d7ee.pdf",
+        "note": "Todos os finais de RG. Para execução na VEPEMA de penas restritivas de direitos, sursis da pena, medida de segurança ambulatorial ou ANPP.",
+        "purposes": [
+          "execucao",
+          "copia"
+        ],
+        "recommend": []
+      },
+      {
+        "title": "Coordenação das DPs junto às Câmaras Criminais",
+        "email": "coccrim@defensoria.rj.def.br",
+        "source": "https://defensoria.rj.def.br/uploads/arquivos/52439a571bf643388f93e0ce31c5d7ee.pdf",
+        "note": "Segunda instância. Confira a Câmara Criminal responsável pelo recurso.",
+        "purposes": [],
+        "recommend": []
+      },
+      {
+        "title": "Coordenação do Núcleo de Audiências de Custódia",
+        "email": "cocustodia@defensoria.rj.def.br",
+        "source": "https://defensoria.rj.def.br/uploads/arquivos/52439a571bf643388f93e0ce31c5d7ee.pdf",
+        "note": "Coordenação das centrais. Para audiência específica, localize a central que realizou o ato.",
+        "purposes": [],
+        "recommend": []
+      },
+      {
+        "title": "Núcleo Especial de Execução Penal",
+        "email": "neexp@defensoria.rj.def.br",
+        "source": "https://defensoria.rj.def.br/uploads/arquivos/52439a571bf643388f93e0ce31c5d7ee.pdf",
+        "note": "Execução em segundo grau. O encaminhamento é feito internamente pelas Defensorias junto às Câmaras Criminais.",
+        "purposes": [],
+        "recommend": []
+      },
+      {
+        "title": "Núcleo de Investigação Defensiva",
+        "email": "nidef@defensoria.rj.def.br",
+        "source": "https://defensoria.rj.def.br/uploads/arquivos/52439a571bf643388f93e0ce31c5d7ee.pdf",
+        "note": "As solicitações ao núcleo tramitam em caráter restrito pelo SEI.",
+        "purposes": [],
+        "recommend": []
+      },
+      {
+        "title": "Assessoria de Pesquisa Criminal",
+        "email": "asspcrim@defensoria.rj.def.br",
+        "source": "https://defensoria.rj.def.br/uploads/arquivos/52439a571bf643388f93e0ce31c5d7ee.pdf",
+        "note": "Apoio aos órgãos de defesa criminal. O guia orienta a apresentar solicitações pelo Sistema Verde.",
+        "purposes": [],
+        "recommend": []
+      }
+    ],
+    "portal": "https://defensoria.rj.def.br/",
+    "integrated": {
+      "emails": [
+        "peticionamentointegrado@defensoria.rj.def.br"
+      ]
+    }
+  },
+  {
+    "uf": "RN",
+    "name": "Rio Grande do Norte",
+    "contacts": [
+      {
+        "email": "nuap@dpe.rn.def.br",
+        "title": "Núcleo de Assistência ao Preso",
+        "note": "Atuação indicada para Natal; verificar competência.",
+        "source": "https://defensoria.rn.def.br/nucleos/telefones/",
+        "purposes": [
+          "preso",
+          "localizar",
+          "copia"
+        ],
+        "recommend": []
+      },
+      {
+        "email": "nuep@dpe.rn.def.br",
+        "title": "Núcleo de Execução Penal",
+        "note": "Natal, Ceará-Mirim, Paraná e Nísia Floresta; confirmar atribuição.",
+        "source": "https://defensoria.rn.def.br/nucleos/telefones/",
+        "purposes": [
+          "execucao",
+          "preso",
+          "localizar",
+          "copia"
+        ],
+        "recommend": []
+      }
+    ],
+    "portal": "https://www.defensoria.rn.def.br/nucleos/telefones/",
+    "integrated": {
+      "emails": [
+        "peticionamentointegrado@dpe.rn.def.br"
+      ]
+    }
+  },
+  {
+    "uf": "RO",
+    "name": "Rondônia",
+    "contacts": [],
+    "portal": "https://www.defensoria.ro.def.br/",
+    "integrated": {
+      "emails": [
+        "peticionamento@defensoria.ro.def.br",
+        "dpeintegrada@defensoria.ro.def.br"
+      ]
+    }
+  },
+  {
+    "uf": "RR",
+    "name": "Roraima",
+    "contacts": [
+      {
+        "email": "criminal.dpe@rr.def.br",
+        "title": "Sede Criminal de Boa Vista",
+        "source": "https://defensoria.rr.def.br/atendimento_presencial/",
+        "note": "Atendimento criminal na capital. Confirme a unidade responsável para pedidos de outra comarca.",
+        "purposes": [
+          "processo",
+          "preso",
+          "outro",
+          "copia"
+        ],
+        "recommend": []
+      }
+    ],
+    "portal": "https://defensoria.rr.def.br/",
+    "integrated": {
+      "emails": [
+        "peticionamento@rr.def.br"
+      ]
+    }
+  },
+  {
+    "uf": "RS",
+    "name": "Rio Grande do Sul",
+    "contacts": [
+      {
+        "email": "nudecrim@defensoria.rs.def.br",
+        "title": "Núcleo de Defesa Criminal",
+        "note": "Boletim de 2021 · apoio especializado em matéria criminal. Confirme a atualidade. Execução tem núcleo próprio.",
+        "source": "https://www.defensoria.rs.def.br/upload/arquivos/202106/23113643-boletim-nudecrim-maio-2021.pdf",
+        "purposes": [
+          "processo",
+          "outro"
+        ],
+        "recommend": []
+      }
+    ],
+    "portal": "https://www.defensoria.rs.def.br/",
+    "integrated": {
+      "emails": [
+        "peticionamentointegrado@defensoria.rs.def.br"
+      ]
+    }
+  },
+  {
+    "uf": "SC",
+    "name": "Santa Catarina",
+    "contacts": [
+      {
+        "title": "Núcleo Especializado de Política Criminal e Execução Penal",
+        "email": "nupep@defensoria.sc.gov.br",
+        "source": "https://portalelegis.alesc.sc.gov.br/documentos/krg8g/download",
+        "note": "Caixa usada em correspondência do Comitê Estadual de Políticas Penais. O núcleo tem sede em Florianópolis. Confirme onde encaminhar um caso individual.",
+        "purposes": [],
+        "recommend": []
+      }
+    ],
+    "portal": "https://defensoria.sc.def.br/",
+    "integrated": {
+      "emails": [
+        "peticionamento@defensoria.sc.gov.br"
+      ],
+      "note": "Confira na fonte a orientação sobre intimação da DP com atuação no juízo."
+    }
+  },
+  {
+    "uf": "SE",
+    "name": "Sergipe",
+    "contacts": [],
+    "portal": "https://www.defensoria.se.def.br/",
+    "integrated": {
+      "emails": [
+        "peticionamento.integrado@defensoria.se.def.br"
+      ],
+      "source": "https://www.defensoria.se.def.br/?page_id=43367"
+    }
+  },
+  {
+    "uf": "SP",
+    "name": "São Paulo",
+    "contacts": [
+      {
+        "email": "assessoria_criminal@defensoria.sp.def.br",
+        "title": "Assessoria Criminal e Infracional",
+        "note": "Apoio institucional em matéria criminal. Para identificar quem atua em determinada vara ou comarca, peça o contato da unidade responsável.",
+        "source": "https://www.defensoria.sp.def.br/web/guest/institucional/defensoria-publica-geral/assessorias/assessoria-criminal-e-infracional",
+        "purposes": [
+          "processo",
+          "preso",
+          "outro",
+          "localizar"
+        ],
+        "recommend": []
+      },
+      {
+        "title": "Núcleo Especializado de Situação Carcerária",
+        "email": "nucleo.carceraria@defensoria.sp.def.br",
+        "source": "https://www.defensoria.sp.def.br/nucleos-especializados/pagina-inicial-nucleos-especializados/situacao-carceraria",
+        "note": "Núcleo de apoio em questões carcerárias, com atuação sobretudo coletiva. Em caso individual ligado à custódia, você pode pedir indicação da unidade ou do defensor responsável.",
+        "purposes": [
+          "preso",
+          "execucao",
+          "localizar"
+        ],
+        "recommend": []
+      }
+    ],
+    "portal": "https://www.defensoria.sp.def.br/institucional/enderecos-e-telefones",
+    "guidance": {
+      "text": "Para obter peças de um processo ou pedir uma diligência individual, localize a unidade da comarca ou do local de custódia.",
+      "source": "https://www.defensoria.sp.def.br/institucional/enderecos-e-telefones",
+      "label": "Localizar uma unidade da DPESP"
+    },
+    "integrated": {
+      "emails": [
+        "peticionamentointegrado@defensoria.sp.def.br"
+      ]
+    }
+  },
+  {
+    "uf": "TO",
+    "name": "Tocantins",
+    "contacts": [
+      {
+        "email": "nadep@defensoria.to.def.br",
+        "title": "Núcleo de Assistência e Defesa ao Preso",
+        "note": "Atuação especializada, inclusive coletiva. Confira a unidade responsável pelo atendimento individual.",
+        "source": "https://www.defensoria.to.def.br/contatos/nadep-nucleo-especializado-de-assistencia-e-defesa-ao-preso",
+        "purposes": [
+          "preso",
+          "execucao",
+          "outro",
+          "localizar"
+        ],
+        "recommend": []
+      }
+    ],
+    "portal": "https://www.defensoria.to.def.br/",
+    "integrated": {
+      "emails": [
+        "peticionamentointegrado@defensoria.to.def.br"
+      ]
+    }
+  }
+]

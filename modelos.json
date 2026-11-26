@@ -1,0 +1,26 @@
+{
+  "copia": {
+    "subject": "Cooperação entre Defensorias - pedido de cópia de autos ou de peças",
+    "body": "Prezadas(os) colegas,\n\nSolicito, para subsidiar o atendimento pela nossa unidade, cópia de [indique se precisa dos autos integrais ou especifique as peças, como sentença, guia de execução ou cálculo de pena] do processo [número do processo], em trâmite em [vara e comarca/UF].\n\nCaso o compartilhamento deva ocorrer por outro canal institucional, agradeço a indicação do procedimento.\n\nAtenciosamente,\n[assinatura institucional]"
+  },
+  "processo": {
+    "subject": "Cooperação defensorial — solicitação de informações processuais",
+    "body": "Prezadas(os) colegas,\n\nSolicito apoio dessa Defensoria para obter informações sobre o processo [número do processo], em trâmite em [comarca/UF], referente a [nome da pessoa assistida].\n\nPrecisamos de [indicar a informação ou peça necessária]. Caso o feito seja acompanhado por outra unidade, agradeço a indicação do contato responsável.\n\nAtenciosamente,\n[assinatura institucional]"
+  },
+  "preso": {
+    "subject": "Cooperação defensorial — comunicação de prisão e solicitação de atendimento",
+    "body": "Prezadas(os) colegas,\n\nEsta unidade acompanha [nome da pessoa assistida], que se encontra em [local de custódia e município]. O processo de referência é [número do processo, se conhecido].\n\nSolicito apoio para [indicar a providência, por exemplo, entrevista reservada ou comunicação de decisão]. Agradeço o retorno sobre o atendimento.\n\nAtenciosamente,\n[assinatura institucional]"
+  },
+  "execucao": {
+    "subject": "Cooperação defensorial — solicitação de cooperação em execução penal",
+    "body": "Prezadas(os) colegas,\n\nSolicito cooperação na execução penal de [nome da pessoa assistida], processo [número da execução], em trâmite em [comarca/UF].\n\nPara dar continuidade ao atendimento, precisamos de [indicar a providência ou documento, por exemplo, cálculo atualizado, guia ou decisão].\n\nAtenciosamente,\n[assinatura institucional]"
+  },
+  "outro": {
+    "subject": "Cooperação defensorial — pedido de cooperação criminal",
+    "body": "Prezadas(os) colegas,\n\nSolicito a colaboração dessa Defensoria em relação a [descrever brevemente a situação e identificar o caso apenas no necessário].\n\nA providência solicitada é [descrever o pedido]. Caso a atribuição seja de outra unidade, agradeço a indicação do contato responsável.\n\nAtenciosamente,\n[assinatura institucional]"
+  },
+  "localizar": {
+    "subject": "Cooperação entre Defensorias — contato da unidade responsável",
+    "body": "Prezadas(os) colegas,\n\nPoderiam indicar a unidade da Defensoria ou o contato institucional de quem atua em [comarca/UF, vara ou estabelecimento prisional], na área de [matéria]?\n\nGostaria de falar diretamente com a equipe responsável para tratar de uma demanda da nossa unidade.\n\nAgradeço a orientação.\n[assinatura institucional]"
+  }
+}

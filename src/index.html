@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex,nofollow">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="estilo.css">
+  <title>Ponte Defensorial — Cooperação criminal</title>
+</head>
+<body>
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+  <header class="top"><div class="shell nav">
+    <a class="brand" href="#inicio"><svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#205c52"/><path d="M6 34h36M12 34V16m24 18V16M12 17Q24 35 36 17M19 34V25m10 9v-9" stroke="#fff" stroke-width="1.8" stroke-linecap="round" fill="none"/><circle cx="12" cy="13" r="2.5" fill="#edbd77"/><circle cx="36" cy="13" r="2.5" fill="#edbd77"/></svg><span><strong>Ponte Defensorial</strong><small>Projeto independente · experimental</small></span></a>
+    <nav class="navlinks" aria-label="Navegação principal">
+      <a href="#gerador">Gerador</a><a href="#diretorio">Diretório</a><a href="#sobre">Sobre</a>
+    </nav>
+  </div></header>
+  <main class="shell" id="conteudo" tabindex="-1">
+    <div id="vista-gerador">
+      <section class="hero"><div><h1>A defesa não termina na fronteira de um estado.</h1><p>Encontre canais públicos das Defensorias e prepare um pedido de cooperação criminal em poucos cliques.</p></div><svg class="route-art" viewBox="0 0 240 145" role="img" aria-label="Ilustração de duas margens ligadas por uma ponte"><path d="M4 113h232" stroke="#bdcfc4" stroke-width="1"/><path d="M10 100h220M40 112V35m160 77V35" stroke="#205c52" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M40 40Q120 142 200 40" stroke="#205c52" stroke-width="2" fill="none"/><path d="M64 67v33m28 -13v13m28 -7v7m28 -13v13m28 -33v33" stroke="#205c52" stroke-width="1.5"/><circle cx="40" cy="26" r="5" fill="#b98843"/><circle cx="200" cy="26" r="5" fill="#b98843"/><path d="M15 120h48m114 0h48" stroke="#b98843" stroke-width="2" stroke-linecap="round"/><text x="120" y="137" text-anchor="middle" font-size="10" fill="#4f6467">Cooperação entre estados</text></svg></section>
+      <section class="work" id="gerador" aria-label="Gerador de e-mails">
+        <div class="panel">
+          <div class="head"><div><h2>Qual Defensoria acionar?</h2><p>Para consultar autos, escolha a UF do processo. Para pedir atendimento no presídio, escolha a UF da custódia.</p></div></div>
+          <label class="label" for="dest">Defensoria de destino</label>
+          <select id="dest" autocomplete="off"><option value="">Selecione um estado ou o DF</option></select>
+          <fieldset><legend class="label">O que você precisa?</legend><div class="choices">
+<label class="choice"><input type="radio" name="purpose" value="copia" checked><span><strong>Pedir cópia de autos ou de peças</strong><small>Processo integral, sentença, guia ou cálculo de pena</small></span></label>
+<label class="choice"><input type="radio" name="purpose" value="processo"><span><strong>Informações do processo</strong><small>Andamento e informações sobre o feito</small></span></label>
+<label class="choice"><input type="radio" name="purpose" value="preso"><span><strong>Atendimento à pessoa presa</strong><small>Entrevista, documentos e comunicação de prisão</small></span></label>
+<label class="choice"><input type="radio" name="purpose" value="execucao"><span><strong>Execução penal</strong><small>Cálculo, guias, decisões e benefícios</small></span></label>
+<label class="choice"><input type="radio" name="purpose" value="localizar"><span><strong>Localizar a unidade responsável</strong><small>Contato do defensor da comarca, vara ou presídio</small></span></label>
+<label class="choice"><input type="radio" name="purpose" value="outro"><span><strong>Outro pedido criminal</strong><small>Cooperação e encaminhamento</small></span></label></div></fieldset>
+          <section class="contact-block" aria-labelledby="dest-title">
+            <h3 id="dest-title">Destinatários</h3>
+            <p id="contact-hint" class="notice" role="status"></p>
+            <div id="contacts"></div>
+            <div id="guidance" class="guidance" hidden></div>
+            <details id="other-contacts" class="other-contacts" hidden>
+              <summary id="other-heading">Outros e-mails da UF</summary>
+              <p>Consulte a finalidade de cada caixa antes de usar.</p>
+              <div id="source-list"></div>
+            </details>
+            <button class="btn jump-draft" id="jump-draft" type="button" hidden>Revisar a minuta</button>
+          </section>
+        </div>
+        <section class="panel draft-panel" aria-labelledby="draft-title">
+          <div class="draft-top"><div><h2 id="draft-title" tabindex="-1">Modelo de e-mail</h2><p>Abra ou copie a minuta em texto simples. No seu e-mail, substitua os trechos entre colchetes.</p></div><button class="btn" id="copy-all" type="button" disabled>Copiar e-mail</button></div>
+          <div class="draft-content">
+            <div class="field row"><div><span class="field-label">Para</span><div id="recipient" class="value"></div></div><button class="btn copy" id="copy-recipient" aria-label="Copiar destinatários" disabled>Copiar</button></div>
+            <div id="recipient-warning" class="limited" hidden></div>
+            <div class="actions providers" aria-label="Abrir rascunho no serviço escolhido">
+              <a class="btn primary" id="open-mail">Abrir e-mail</a><a class="btn" id="open-gmail" target="_blank" rel="noopener noreferrer">Gmail</a><a class="btn" id="open-outlook" target="_blank" rel="noopener noreferrer">Outlook</a>
+            </div>
+            <p id="shortcut-hint" class="notice">Escolha a conta institucional antes do envio.</p>
+            <div class="message-paper">
+            <div class="row editor-head"><h3 class="field-label" id="subject-label">Assunto</h3><button class="btn copy" id="copy-subject" aria-label="Copiar assunto" disabled>Copiar</button></div>
+            <p id="subject" class="value" aria-labelledby="subject-label"></p>
+            <div class="row editor-head"><h3 class="field-label" id="body-label">Mensagem</h3><button class="btn copy" id="copy-body" disabled>Copiar texto</button></div>
+            <div id="body" class="body model-preview" aria-labelledby="body-label"></div>
+            </div>
+            <p id="feedback" class="status" role="status"></p>
+            <textarea id="manual" class="manual" hidden readonly autocomplete="off" spellcheck="false" aria-label="Texto selecionado para cópia manual"></textarea>
+            <button class="quiet" type="button" id="reset">Limpar seleção</button>
+          </div>
+        </section>
+      </section>
+      <div class="bottom-note"><span><strong>Privacidade.</strong> Identifique a pessoa e o processo somente no seu e-mail institucional.</span></div>
+    </div>
+    <section class="directory view" id="diretorio" hidden aria-labelledby="dir-title">
+      <a class="btn back" href="#gerador">Voltar ao gerador de e-mails</a>
+      <div class="directory-head"><div><h1 id="dir-title" tabindex="-1">Diretório de e-mails</h1><p>Procure o e-mail de uma unidade, confira o que ela atende e consulte a fonte. Para preparar uma mensagem, escolha “Usar no gerador”.</p></div>
+        <div class="search"><label for="search" class="label">Buscar no diretório</label><input id="search" type="search" placeholder="UF, órgão ou e-mail" autocomplete="off" spellcheck="false"></div>
+      </div>
+      <div id="rows" class="dir-list" role="list"></div><p id="dir-status" role="status" class="sr-only"></p>
+      <a class="quiet back-bottom" href="#gerador">Voltar ao gerador de e-mails</a>
+    </section>
+    <section class="view" id="sobre" hidden aria-labelledby="about-title">
+      <a class="btn back" href="#gerador">Voltar ao gerador de e-mails</a>
+      <h1 id="about-title" tabindex="-1">Sobre a Ponte</h1>
+      <div class="about">
+        <div><h2>Cooperação entre Defensorias</h2><p>Projeto independente, gratuito e não oficial para profissionais que precisam localizar uma unidade ou preparar um pedido criminal em outra UF.</p>
+          <p>O diretório reúne caixas funcionais identificadas em fontes públicas. Cada entrada indica a finalidade e a abrangência conhecidas. Para uma urgência, consulte também o plantão institucional.</p>
+          <p>Para assistência jurídica direta, consulte os canais oficiais da Defensoria do seu estado.</p>
+          <a href="#diretorio">Consultar o diretório nacional</a>
+          <h2>Comissão Criminal do CONDEGE</h2><p>Contato institucional da comissão para assuntos de sua atuação temática: <span class="contact-mail">crim.permanente@condege.org.br</span>. Para pedir providências em um caso, procure a unidade de destino.</p>
+          <a href="https://www.condege.org.br/portal/servicos/1014/comissoes-especializadas/" target="_blank" rel="noopener noreferrer">Consultar a fonte do CONDEGE</a></div>
+        <div><h2>Privacidade</h2><p>A Ponte prepara um modelo em branco. Os atalhos abrem o serviço escolhido com os destinatários marcados, o assunto e o texto do modelo. Complete o caso e revise os destinatários no seu e-mail institucional.</p>
+          <p>A seleção fica na memória da página enquanto você consulta o diretório. Você pode apagá-la em “Limpar seleção”. O envio é sempre manual.</p>
+          <h2>Comunicar contato desatualizado</h2><p>Informe somente a UF, o órgão e o link da fonte pública com a correção. Use esse canal apenas para o diretório. Não inclua nomes de assistidos, processos ou documentos.</p>
+          <p id="contact-feedback">O e-mail de correções aguarda ativação.</p></div>
+      </div>
+    </section>
+    <noscript><p>Ative o JavaScript para usar o gerador local ou <a href="https://www.condege.org.br/portal/servicos/1027/peticionamento-integrado/">consulte o diretório público do CONDEGE</a>.</p></noscript>
+  </main>
+  <footer><div class="shell"><span>Ponte Defensorial · Projeto independente</span><span>Versão 0.4.5</span></div></footer>
+  <script src="catalogo.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

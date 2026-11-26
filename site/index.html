@@ -1,0 +1,1506 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex,nofollow">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SGoI/IS00AwJkYm54WZcBzHhE1FEPbjfw26mk5MgrB4='; style-src 'sha256-YgA2kkdycgqno2AT/x2cfWVKFgaanUWkbT5KKPyhqbM='; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+  <link rel="icon" href="data:,">
+  <style>
+:root{--paper:#f7f6f0;--ink:#152f35;--sub:#4f6467;--line:#d9e1db;--green:#205c52;--green-dark:#173f39;--light:#e8f0e8;--white:#fff;--gold:#b98843;--warm:#fcf1d9;--radius:16px;--serif:Georgia,'Times New Roman',serif;--sans:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.55}
+button,input,select{font:inherit}
+button,a,select,summary{-webkit-tap-highlight-color:transparent}
+button{cursor:pointer}
+button:disabled{cursor:not-allowed;opacity:.48}
+a{color:var(--green-dark);text-underline-offset:3px}
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #b47e30;outline-offset:3px}
+button,a{touch-action:manipulation}
+p{margin:0 0 12px}
+h1,h2,h3{margin:0;line-height:1.15}
+h1,h2{font-family:var(--serif);font-weight:400;letter-spacing:-.025em}
+h1{font-size:clamp(36px,4.1vw,58px);max-width:720px}
+h2{font-size:30px}
+h3{font-size:16px}
+small,.small{font-size:13px;color:var(--sub)}
+.shell{width:min(1152px,calc(100% - 48px));margin:auto}
+.skip{position:absolute;left:10px;top:-100px;background:white;padding:12px;z-index:10}
+.skip:focus{top:10px}
+.top{border-bottom:1px solid var(--line);background:var(--paper)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:18px 0}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink)}
+.brand strong{display:block;font-size:19px;letter-spacing:-.05em}
+.brand small{display:block;font-size:11px;line-height:1.2}
+.logo{width:40px;height:40px;flex:none}
+.navlinks{display:flex;align-items:center;gap:24px;font-size:14px}
+.navlinks a{text-decoration:none}
+.hero{display:grid;grid-template-columns:1fr 240px;align-items:center;gap:24px;padding:30px 0 26px}
+.hero p{color:var(--sub);font-size:17px;max-width:650px;margin:14px 0 0}
+.route-art{width:100%;height:auto}
+.work{display:grid;grid-template-columns: minmax(0,0.88fr) minmax(0,1.12fr);gap:20px;align-items:start}
+.panel{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:24px;min-width:0;box-shadow:0 3px 13px #122d3010}
+.head{display:flex;align-items:center;gap:12px;margin-bottom:20px}
+.step{border:1px solid var(--line);width:32px;height:32px;border-radius:50%;display:grid;place-items:center;color:var(--green);font-weight:700;font-size:13px;flex:none}
+.head h2{font-size:25px}
+.head p{font-size:13px;color:var(--sub);margin:3px 0 0}
+.label{display:block;font-weight:650;font-size:14px;margin:0 0 7px}
+select,input[type=search]{background:#fff;border:1px solid #aabdb5;border-radius:10px;min-height:48px;width:100%;padding:10px 12px;color:var(--ink)}
+fieldset{border:0;margin:22px 0 0;padding:0;min-width:0}
+legend{padding:0}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.choice{position:relative;display:flex;gap:8px;align-items:flex-start;border:1px solid var(--line);border-radius:11px;padding:12px 10px;cursor:pointer;min-height:77px}
+.choice:has(input:checked){border-color:var(--green);background:var(--light)}
+.choice input{accent-color:var(--green);margin:4px 0;flex:none}
+.choice strong{display:block;font-size:13px;line-height:1.25}
+.choice small{display:block;font-size:11px;line-height:1.4;margin-top:5px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line);border-radius:9px;padding:9px 13px;min-height:42px;background:white;font-size:13px;font-weight:650;text-decoration:none;color:var(--ink)}
+.btn:hover:not(:disabled){border-color:var(--green);background:var(--light)}
+.primary{background:var(--green);color:white;border-color:var(--green)}
+.primary:hover:not(:disabled){background:var(--green-dark);color:white}
+.quiet{border:0;background:transparent;color:var(--green);font-weight:600;padding:8px 0;text-decoration:underline;text-underline-offset:3px;min-height:42px}
+.contact-block{margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}
+.contact-item{border:1px solid var(--line);border-radius:10px;padding:12px;margin-top:9px}
+.contact-item.chosen{border-color:var(--green);background:#f4f8f4}
+.contact-title{display:flex;gap:8px;align-items:flex-start}
+.contact-title input{margin-top:5px;accent-color:var(--green)}
+.contact-title label{cursor:pointer;min-width:0;flex:1}
+.contact-title strong{font-size:13px}
+.contact-mail{display:block;font-size:12px;overflow-wrap:anywhere}
+.contact-item p{font-size:12px;color:var(--sub);margin:6px 0}
+.source{font-size:12px;display:inline-block;min-height:26px}
+.notice{font-size:12px;line-height:1.5;color:var(--sub);margin:12px 0 0}
+.limited{background:var(--warm);border-left:3px solid var(--gold);padding:10px 12px;margin-top:10px;border-radius:5px;color:#634615;font-size:13px}
+.mutedbox{background:#f2f5f1;border-radius:10px;padding:12px;font-size:13px;color:var(--sub)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.draft-panel{padding:0;overflow:hidden}
+.draft-top{background:var(--green-dark);color:white;padding:22px 24px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.draft-top h2{font-size:25px}
+.draft-top p{font-size:12px;color:#d4e4db;margin:6px 0 0}
+.draft-top .btn{border-color:#b6d5c8;background:#fff;color:var(--green-dark);white-space:nowrap}
+.draft-content{padding:20px 24px}
+.field{padding:0 0 13px;margin-bottom:13px;border-bottom:1px solid var(--line)}
+.field:last-of-type{margin-bottom:0}
+.field-label{font-size:12px;color:var(--sub);display:block;font-weight:650}
+.value{font-size:14px;overflow-wrap:anywhere;white-space:pre-wrap}
+.value.empty{color:var(--sub)}
+.body{white-space:pre-wrap;font-size:14px;line-height:1.55;min-height:220px;overflow-wrap:anywhere}
+.body-head{margin:16px 0 9px}
+.copy{min-height:38px;font-size:12px;padding:6px 10px}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:15px}
+.actions .btn{flex:1;white-space:nowrap}
+.status{min-height:21px;margin:8px 0 0;font-size:12px;color:var(--green-dark)}
+.manual{width:100%;min-height:140px;font:inherit;border:1px solid var(--line);border-radius:8px;padding:10px}
+.bottom-note{display:flex;align-items:flex-start;gap:10px;padding:15px 0 0;font-size:13px;color:var(--sub)}
+.bottom-note svg{flex:none}
+.directory{margin:40px 0 0;border-top:1px solid var(--line);padding-top:28px}
+.directory-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:15px}
+.directory-head p{margin:6px 0 0;color:var(--sub);font-size:13px}
+.search{max-width:300px}
+.dir-list{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+.dir-row{display:grid;grid-template-columns:170px minmax(0,1fr) auto;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line)}
+.dir-row:last-child{border-bottom:0}
+.state{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:650}
+.uf{width:34px;height:34px;display:grid;place-items:center;background:var(--light);border-radius:7px;font-size:12px;font-weight:700;color:var(--green-dark);flex:none}
+.dir-info{font-size:13px;color:var(--sub);overflow-wrap:anywhere}
+.dir-info strong{display:block;color:var(--ink);font-weight:550}
+.dir-more{margin:10px 0}
+.about{margin:36px 0;padding:22px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:25px}
+.about h3{margin:0 0 8px}
+.about p{font-size:13px;color:var(--sub)}
+footer{background:#e9eee7;border-top:1px solid var(--line);padding:17px 0;color:var(--sub);font-size:12px}
+footer .shell{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+[hidden]{display:none!important}
+@media(max-width:860px){.work{grid-template-columns:1fr}
+.hero{grid-template-columns:1fr 160px;padding:30px 0}
+.panel{padding:20px}
+.draft-panel{padding:0}
+.dir-row{grid-template-columns:150px minmax(0,1fr) auto}}
+@media(max-width:560px){.shell{width:calc(100% - 28px)}
+.nav{padding:12px 0}
+.navlinks{gap:10px;font-size:12px}
+.navlinks a:last-child{display:none}
+.brand strong{font-size:17px}
+.brand small{font-size:10px}
+.logo{width:34px;height:34px}
+.hero{display:block;padding:26px 0 22px}
+.hero h1{font-size:38px}
+.hero p{font-size:14px;margin-top:10px}
+.route-art{display:none}
+.panel{padding:16px}
+.draft-panel{padding:0}
+.head{margin-bottom:15px}
+.head h2{font-size:23px}
+.choice{padding:10px 8px;min-height:74px}
+.choice strong{font-size:12px}
+.choice small{font-size:11px}
+.draft-top{padding:16px}
+.draft-top h2{font-size:23px}
+.draft-top .btn{font-size:12px;padding:8px 10px}
+.draft-content{padding:16px}
+.actions .btn{flex:1 1 42%}
+.directory{margin-top:28px}
+.directory-head{display:block}
+.search{max-width:none;margin-top:14px}
+.dir-row{grid-template-columns:1fr auto;gap:7px;padding:11px}
+.dir-info{grid-row:2;grid-column:1 / -1;padding-left:44px}
+.dir-row .btn{grid-column:2;grid-row:1}
+.about{grid-template-columns:1fr;gap:13px}
+.body{min-height:0}
+.navlinks a{padding:8px 0}
+.copy{min-height:42px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+
+
+
+/* Navigation, editor and responsive additions to the 0.3 visual system. */
+html { scroll-padding-top: 6rem; }
+body { font-size: 1rem; }
+.top { position: sticky; top: 0; z-index: 5; }
+.nav { padding-block: 12px; }
+.navlinks { gap: 4px; }
+.navlinks a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 6px 15px; border-radius: 8px; font-size: 0.9rem; font-weight: 600; }
+.navlinks a[aria-current="page"] { background: var(--light); color: var(--green-dark); box-shadow: inset 0 -2px var(--green); }
+.navlinks a:hover, .back:hover { background: #e4ede5; }
+main { padding-bottom: 30px; }
+main:focus { outline: none; }
+textarea, input, select { font: inherit; }
+:focus-visible { outline: 3px solid #8b601e; outline-offset: 3px; }
+.skip:focus { position: fixed; }
+.sr-only { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; white-space: nowrap; }
+.btn, .quiet, .copy, .source { min-height: 44px; }
+.btn { font-size: .875rem; }
+.btn[aria-disabled="true"] { opacity: .55; cursor: default; }
+.nav .brand small, .choice small { font-size: .77rem; }
+.choice strong, .field-label, .label, .contact-title strong { font-size: .9rem; }
+.choice, .panel, .draft-content, .work > * { min-width: 0; }
+.head p, .draft-top p, .notice, .status, .bottom-note, .dir-info { font-size: .875rem; }
+.contact-item { display: flex; align-items: flex-start; gap: 10px; padding: 13px; cursor: pointer; }
+.contact-item:has(input:checked) { background: #f2f7f2; border-color: var(--green); }
+.contact-item input { flex: none; width: 19px; height: 19px; margin: 2px 0 0; accent-color: var(--green); }
+.contact-info { min-width: 0; }
+.contact-info strong, .contact-info small { display: block; }
+.contact-info strong { font-size: .94rem; }
+.contact-info small { font-size: .83rem; margin-top: 4px; }
+.contact-mail { color: var(--green-dark); font-size: .87rem; }
+.sources { margin-top: 12px; }
+summary { cursor: pointer; padding-block: 10px; min-height: 44px; color: var(--green-dark); font-weight: 650; font-size: .88rem; }
+.sources a { display: flex; align-items: center; min-height: 44px; padding-block: 6px; font-size: .86rem; }
+.sources p { font-size: .85rem; color: var(--sub); margin: 6px 0; }
+.editor-head { margin: 8px 0 4px; }
+.view { margin: 0; padding-top: 24px; border: 0; min-height: 66vh; }
+.view h1 { font-size: clamp(34px, 4vw, 50px); }
+.back { background: var(--green); border-color: var(--green); color: white; margin-bottom: 24px; }
+.back:hover { color: white; background: var(--green-dark) !important; }
+.back-bottom { display: inline-block; margin-top: 15px; }
+.about { margin-top: 18px; }
+.about h2 { font-size: 1.6rem; margin-bottom: 12px; }
+.about p + h2 { margin-top: 22px; }
+.about p, .directory-head p { font-size: .95rem; }
+.empty-search { padding: 16px; margin: 0; }
+.jump-draft { display: none; }
+@media(max-width:860px) {
+  .jump-draft { display: inline-flex; margin-top: 12px; }
+}
+@media(max-width:560px) {
+  html { scroll-padding-top: 7.5rem; }
+  .nav { display: grid; grid-template-columns: 1fr; gap: 4px; padding: 6px 0 3px; }
+  .navlinks { display: grid; grid-template-columns: repeat(3,1fr); width: 100%; }
+  .navlinks a, .navlinks a:last-child { display: inline-flex; padding: 4px 10px; }
+  .choice { padding: 10px; }
+  .providers { display: grid; grid-template-columns: 1fr 1fr; }
+  .providers a:first-child { grid-column: 1/-1; }
+  .directory .dir-row { grid-template-columns: minmax(0,1fr) auto; }
+  .about h2 { font-size: 1.45rem; }
+}
+@media(max-width:360px) {
+  .choices { grid-template-columns: 1fr; }
+  .choice { min-height: 48px; }
+  .draft-top { flex-wrap: wrap; }
+}
+
+.model-preview { min-height: 0; white-space: pre-wrap; }
+.guidance { margin-top: 12px; padding: 12px; background: #f2f6f1; border-radius: 9px; font-size: .88rem; }
+.guidance p { margin: 0; }
+.guidance a { display: inline-flex; align-items: center; font-size: .88rem; }
+.catalog-entry { padding: 8px 0; overflow-wrap: anywhere; }
+.catalog-entry + .catalog-entry { border-top: 1px solid var(--line); }
+.catalog-entry strong, .catalog-entry .contact-mail { display: block; }
+.catalog-entry p, .directory-contacts > p { margin: 4px 0; color: var(--sub); font-size: .875rem; }
+#source-list h4, .directory-contacts h4 { margin: 16px 0 4px; font-size: .9rem; }
+.directory-details { min-width: 0; }
+.directory-details summary { width: fit-content; }
+.directory-contacts { padding-bottom: 12px; }
+.directory-contacts a { display: inline-flex; align-items: center; font-size: .86rem; }
+.dir-row:has(details[open]) { align-items: start; }
+.contact-mail { overflow-wrap: anywhere; }
+.candidate { margin-bottom: 8px; }
+.candidate > a { display: inline-flex; align-items: center; min-height: 32px; font-size: .81rem; }
+.message-paper { margin: 14px 0 10px; padding: clamp(12px, 2vw, 24px); border: 1px solid #c2cec3; border-left: 4px solid var(--green); border-radius: 8px; background: #fafbf7; }
+.message-paper .editor-head { margin: 0; }
+.message-paper #subject { padding: 3px 0 14px; border-bottom: 1px solid #c2cec3; font-weight: 600; }
+.message-paper .model-preview { font-size: .98rem; line-height: 1.7; }
+.fill-in { background: transparent; color: var(--green-dark); text-decoration: underline dotted; text-underline-offset: .22em; }
+.other-contacts { margin-top: 12px; padding: 0 12px; border: 1px solid var(--line); border-radius: 8px; }
+.other-contacts[open] { padding-bottom: 10px; }
+.other-contacts > p { color: var(--sub); margin: 0 0 8px; font-size: .875rem; }
+.other-contacts .catalog-entry { min-width: 0; }
+.other-contacts a { display: inline-flex; align-items: center; }
+@media(max-width:560px) {
+  .directory-details { grid-column: 1 / -1; grid-row: 2; }
+}
+</style>
+  <title>Ponte Defensorial — Cooperação criminal</title>
+</head>
+<body>
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+  <header class="top"><div class="shell nav">
+    <a class="brand" href="#inicio"><svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#205c52"/><path d="M6 34h36M12 34V16m24 18V16M12 17Q24 35 36 17M19 34V25m10 9v-9" stroke="#fff" stroke-width="1.8" stroke-linecap="round" fill="none"/><circle cx="12" cy="13" r="2.5" fill="#edbd77"/><circle cx="36" cy="13" r="2.5" fill="#edbd77"/></svg><span><strong>Ponte Defensorial</strong><small>Projeto independente · experimental</small></span></a>
+    <nav class="navlinks" aria-label="Navegação principal">
+      <a href="#gerador">Gerador</a><a href="#diretorio">Diretório</a><a href="#sobre">Sobre</a>
+    </nav>
+  </div></header>
+  <main class="shell" id="conteudo" tabindex="-1">
+    <div id="vista-gerador">
+      <section class="hero"><div><h1>A defesa não termina na fronteira de um estado.</h1><p>Encontre canais públicos das Defensorias e prepare um pedido de cooperação criminal em poucos cliques.</p></div><svg class="route-art" viewBox="0 0 240 145" role="img" aria-label="Ilustração de duas margens ligadas por uma ponte"><path d="M4 113h232" stroke="#bdcfc4" stroke-width="1"/><path d="M10 100h220M40 112V35m160 77V35" stroke="#205c52" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M40 40Q120 142 200 40" stroke="#205c52" stroke-width="2" fill="none"/><path d="M64 67v33m28 -13v13m28 -7v7m28 -13v13m28 -33v33" stroke="#205c52" stroke-width="1.5"/><circle cx="40" cy="26" r="5" fill="#b98843"/><circle cx="200" cy="26" r="5" fill="#b98843"/><path d="M15 120h48m114 0h48" stroke="#b98843" stroke-width="2" stroke-linecap="round"/><text x="120" y="137" text-anchor="middle" font-size="10" fill="#4f6467">Cooperação entre estados</text></svg></section>
+      <section class="work" id="gerador" aria-label="Gerador de e-mails">
+        <div class="panel">
+          <div class="head"><div><h2>Qual Defensoria acionar?</h2><p>Para consultar autos, escolha a UF do processo. Para pedir atendimento no presídio, escolha a UF da custódia.</p></div></div>
+          <label class="label" for="dest">Defensoria de destino</label>
+          <select id="dest" autocomplete="off"><option value="">Selecione um estado ou o DF</option></select>
+          <fieldset><legend class="label">O que você precisa?</legend><div class="choices">
+<label class="choice"><input type="radio" name="purpose" value="copia" checked><span><strong>Pedir cópia de autos ou de peças</strong><small>Processo integral, sentença, guia ou cálculo de pena</small></span></label>
+<label class="choice"><input type="radio" name="purpose" value="processo"><span><strong>Informações do processo</strong><small>Andamento e informações sobre o feito</small></span></label>
+<label class="choice"><input type="radio" name="purpose" value="preso"><span><strong>Atendimento à pessoa presa</strong><small>Entrevista, documentos e comunicação de prisão</small></span></label>
+<label class="choice"><input type="radio" name="purpose" value="execucao"><span><strong>Execução penal</strong><small>Cálculo, guias, decisões e benefícios</small></span></label>
+<label class="choice"><input type="radio" name="purpose" value="localizar"><span><strong>Localizar a unidade responsável</strong><small>Contato do defensor da comarca, vara ou presídio</small></span></label>
+<label class="choice"><input type="radio" name="purpose" value="outro"><span><strong>Outro pedido criminal</strong><small>Cooperação e encaminhamento</small></span></label></div></fieldset>
+          <section class="contact-block" aria-labelledby="dest-title">
+            <h3 id="dest-title">Destinatários</h3>
+            <p id="contact-hint" class="notice" role="status"></p>
+            <div id="contacts"></div>
+            <div id="guidance" class="guidance" hidden></div>
+            <details id="other-contacts" class="other-contacts" hidden>
+              <summary id="other-heading">Outros e-mails da UF</summary>
+              <p>Consulte a finalidade de cada caixa antes de usar.</p>
+              <div id="source-list"></div>
+            </details>
+            <button class="btn jump-draft" id="jump-draft" type="button" hidden>Revisar a minuta</button>
+          </section>
+        </div>
+        <section class="panel draft-panel" aria-labelledby="draft-title">
+          <div class="draft-top"><div><h2 id="draft-title" tabindex="-1">Modelo de e-mail</h2><p>Abra ou copie a minuta em texto simples. No seu e-mail, substitua os trechos entre colchetes.</p></div><button class="btn" id="copy-all" type="button" disabled>Copiar e-mail</button></div>
+          <div class="draft-content">
+            <div class="field row"><div><span class="field-label">Para</span><div id="recipient" class="value"></div></div><button class="btn copy" id="copy-recipient" aria-label="Copiar destinatários" disabled>Copiar</button></div>
+            <div id="recipient-warning" class="limited" hidden></div>
+            <div class="actions providers" aria-label="Abrir rascunho no serviço escolhido">
+              <a class="btn primary" id="open-mail">Abrir e-mail</a><a class="btn" id="open-gmail" target="_blank" rel="noopener noreferrer">Gmail</a><a class="btn" id="open-outlook" target="_blank" rel="noopener noreferrer">Outlook</a>
+            </div>
+            <p id="shortcut-hint" class="notice">Escolha a conta institucional antes do envio.</p>
+            <div class="message-paper">
+            <div class="row editor-head"><h3 class="field-label" id="subject-label">Assunto</h3><button class="btn copy" id="copy-subject" aria-label="Copiar assunto" disabled>Copiar</button></div>
+            <p id="subject" class="value" aria-labelledby="subject-label"></p>
+            <div class="row editor-head"><h3 class="field-label" id="body-label">Mensagem</h3><button class="btn copy" id="copy-body" disabled>Copiar texto</button></div>
+            <div id="body" class="body model-preview" aria-labelledby="body-label"></div>
+            </div>
+            <p id="feedback" class="status" role="status"></p>
+            <textarea id="manual" class="manual" hidden readonly autocomplete="off" spellcheck="false" aria-label="Texto selecionado para cópia manual"></textarea>
+            <button class="quiet" type="button" id="reset">Limpar seleção</button>
+          </div>
+        </section>
+      </section>
+      <div class="bottom-note"><span><strong>Privacidade.</strong> Identifique a pessoa e o processo somente no seu e-mail institucional.</span></div>
+    </div>
+    <section class="directory view" id="diretorio" hidden aria-labelledby="dir-title">
+      <a class="btn back" href="#gerador">Voltar ao gerador de e-mails</a>
+      <div class="directory-head"><div><h1 id="dir-title" tabindex="-1">Diretório de e-mails</h1><p>Procure o e-mail de uma unidade, confira o que ela atende e consulte a fonte. Para preparar uma mensagem, escolha “Usar no gerador”.</p></div>
+        <div class="search"><label for="search" class="label">Buscar no diretório</label><input id="search" type="search" placeholder="UF, órgão ou e-mail" autocomplete="off" spellcheck="false"></div>
+      </div>
+      <div id="rows" class="dir-list" role="list"></div><p id="dir-status" role="status" class="sr-only"></p>
+      <a class="quiet back-bottom" href="#gerador">Voltar ao gerador de e-mails</a>
+    </section>
+    <section class="view" id="sobre" hidden aria-labelledby="about-title">
+      <a class="btn back" href="#gerador">Voltar ao gerador de e-mails</a>
+      <h1 id="about-title" tabindex="-1">Sobre a Ponte</h1>
+      <div class="about">
+        <div><h2>Cooperação entre Defensorias</h2><p>Projeto independente, gratuito e não oficial para profissionais que precisam localizar uma unidade ou preparar um pedido criminal em outra UF.</p>
+          <p>O diretório reúne caixas funcionais identificadas em fontes públicas. Cada entrada indica a finalidade e a abrangência conhecidas. Para uma urgência, consulte também o plantão institucional.</p>
+          <p>Para assistência jurídica direta, consulte os canais oficiais da Defensoria do seu estado.</p>
+          <a href="#diretorio">Consultar o diretório nacional</a>
+          <h2>Comissão Criminal do CONDEGE</h2><p>Contato institucional da comissão para assuntos de sua atuação temática: <span class="contact-mail">crim.permanente@condege.org.br</span>. Para pedir providências em um caso, procure a unidade de destino.</p>
+          <a href="https://www.condege.org.br/portal/servicos/1014/comissoes-especializadas/" target="_blank" rel="noopener noreferrer">Consultar a fonte do CONDEGE</a></div>
+        <div><h2>Privacidade</h2><p>A Ponte prepara um modelo em branco. Os atalhos abrem o serviço escolhido com os destinatários marcados, o assunto e o texto do modelo. Complete o caso e revise os destinatários no seu e-mail institucional.</p>
+          <p>A seleção fica na memória da página enquanto você consulta o diretório. Você pode apagá-la em “Limpar seleção”. O envio é sempre manual.</p>
+          <h2>Comunicar contato desatualizado</h2><p>Informe somente a UF, o órgão e o link da fonte pública com a correção. Use esse canal apenas para o diretório. Não inclua nomes de assistidos, processos ou documentos.</p>
+          <p id="contact-feedback">O e-mail de correções aguarda ativação.</p></div>
+      </div>
+    </section>
+    <noscript><p>Ative o JavaScript para usar o gerador local ou <a href="https://www.condege.org.br/portal/servicos/1027/peticionamento-integrado/">consulte o diretório público do CONDEGE</a>.</p></noscript>
+  </main>
+  <footer><div class="shell"><span>Ponte Defensorial · Projeto independente</span><span>Versão 0.4.5</span></div></footer>
+  <script>const PONTE = {
+  "states": [
+    {
+      "uf": "AC",
+      "name": "Acre",
+      "contacts": [
+        {
+          "email": "coordenacao.criminal@ac.def.br",
+          "title": "Coordenação Criminal",
+          "note": "Justiça estadual do Acre. A coordenação abrange a matéria criminal, inclusive a execução. Confira o fluxo interestadual antes de enviar documentos.",
+          "source": "https://defensoria.ac.def.br/institucional/NucleoCriminal",
+          "purposes": [
+            "processo",
+            "preso",
+            "execucao",
+            "outro",
+            "localizar"
+          ],
+          "recommend": [
+            "processo",
+            "execucao",
+            "preso"
+          ]
+        }
+      ],
+      "portal": "https://defensoria.ac.def.br/",
+      "integrated": {
+        "emails": [
+          "peticionamentointegrado.dpeac@gmail.com"
+        ]
+      }
+    },
+    {
+      "uf": "AL",
+      "name": "Alagoas",
+      "contacts": [
+        {
+          "title": "Sede de Maceió",
+          "email": "atendimentodpe@al.def.br",
+          "source": "https://alagoasdigital.al.gov.br/unidade-de-atendimento/1144",
+          "note": "Orientação geral para identificar a unidade responsável.",
+          "purposes": [],
+          "recommend": []
+        }
+      ],
+      "portal": "https://defensoria.al.def.br/",
+      "integrated": {
+        "emails": [
+          "gabinete@al.def.br",
+          "dpal.gabinete@gmail.com"
+        ]
+      }
+    },
+    {
+      "uf": "AM",
+      "name": "Amazonas",
+      "contacts": [
+        {
+          "title": "Orientações sobre os serviços",
+          "email": "faleconosco@defensoria.am.def.br",
+          "source": "https://defensoria.am.def.br/wp-content/uploads/2024/05/Carta-de-Servicos-ao-Cidadao-DPE-AM-08.05.2024.pdf",
+          "note": "Canal geral da Carta de Serviços para localizar o atendimento.",
+          "purposes": [],
+          "recommend": []
+        }
+      ],
+      "portal": "https://defensoria.am.def.br/",
+      "integrated": {
+        "emails": [
+          "gabinete@defensoria.am.def.br",
+          "corregedoriadpe@defensoria.am.def.br"
+        ]
+      }
+    },
+    {
+      "uf": "AP",
+      "name": "Amapá",
+      "contacts": [],
+      "portal": "https://defensoria.ap.def.br/",
+      "integrated": {
+        "emails": [
+          "peticionamentointegrado.dpeap@gmail.com"
+        ]
+      }
+    },
+    {
+      "uf": "BA",
+      "name": "Bahia",
+      "contacts": [
+        {
+          "email": "coordenacao.criminal@defensoria.ba.def.br",
+          "title": "Coordenação Criminal",
+          "note": "Capital · organograma de 2025. Para o interior, confirme a unidade responsável.",
+          "source": "https://www.defensoria.ba.def.br/wp-content/uploads/2025/09/organograma-capital-editado.pdf",
+          "purposes": [
+            "processo",
+            "preso",
+            "outro",
+            "localizar"
+          ],
+          "recommend": []
+        }
+      ],
+      "portal": "https://www.defensoria.ba.def.br/",
+      "integrated": {
+        "emails": [
+          "pet.ba.integrado@defensoria.ba.def.br"
+        ]
+      }
+    },
+    {
+      "uf": "CE",
+      "name": "Ceará",
+      "contacts": [
+        {
+          "email": "nuapp.aldeota@defensoria.ce.def.br",
+          "title": "NUAPP · presos provisórios de Fortaleza",
+          "source": "https://www.tjce.jus.br/gmf/enderecos-de-atendimento/",
+          "note": "Atendimento a presos provisórios na capital. Para o interior, consulte o núcleo da comarca.",
+          "purposes": [
+            "preso",
+            "processo",
+            "copia"
+          ],
+          "recommend": []
+        },
+        {
+          "title": "NUDEP · documentação em Fortaleza",
+          "email": "nudep@defensoria.ce.def.br",
+          "source": "https://www.defensoria.ce.def.br/informacoes-ao-cidadao/quais-documentos-levar/documentacao-para-peticoes-criminais/atendimento-no-sistema-prisional/",
+          "note": "Recebe documentação. A DPE-CE indica teleatendimento para consultas processuais.",
+          "purposes": [],
+          "recommend": []
+        }
+      ],
+      "portal": "https://www.defensoria.ce.def.br/",
+      "guidance": {
+        "text": "Em Fortaleza, o NUDEP recebe documentação por e-mail. Para consultar um processo, a DPE-CE indica o teleatendimento.",
+        "source": "https://www.defensoria.ce.def.br/informacoes-ao-cidadao/quais-documentos-levar/documentacao-para-peticoes-criminais/atendimento-no-sistema-prisional/",
+        "label": "Consultar orientações da DPE-CE"
+      },
+      "integrated": {
+        "emails": [
+          "peticionamentointegrado@defensoria.ce.def.br"
+        ]
+      }
+    },
+    {
+      "uf": "DF",
+      "name": "Distrito Federal",
+      "contacts": [],
+      "portal": "https://www.defensoria.df.gov.br/",
+      "integrated": {
+        "emails": [
+          "peticionamentointegrado@defensoria.df.gov.br"
+        ]
+      }
+    },
+    {
+      "uf": "ES",
+      "name": "Espírito Santo",
+      "contacts": [
+        {
+          "email": "coordenacaopenal@defensoria.es.def.br",
+          "title": "Coordenação Penal",
+          "note": "Coordenação penal estadual. Para cada processo ou atendimento, confirme a unidade responsável.",
+          "source": "https://www.defensoria.es.def.br/institucional/contatos-uteis/",
+          "purposes": [
+            "processo",
+            "preso",
+            "outro",
+            "localizar"
+          ],
+          "recommend": [
+            "processo"
+          ]
+        },
+        {
+          "email": "coordenacaoep@defensoria.es.def.br",
+          "title": "Coordenação de Execução Penal",
+          "source": "https://www.defensoria.es.def.br/institucional/contatos-uteis/",
+          "purposes": [
+            "execucao",
+            "preso",
+            "localizar"
+          ],
+          "recommend": [
+            "execucao"
+          ],
+          "note": "Coordenação estadual de execução penal. Confirme o órgão de atuação para providências no processo."
+        }
+      ],
+      "portal": "https://www.defensoria.es.def.br/",
+      "integrated": {
+        "emails": [
+          "peticionamentointegrado@defensoria.es.def.br"
+        ]
+      }
+    },
+    {
+      "uf": "GO",
+      "name": "Goiás",
+      "contacts": [
+        {
+          "email": "nesc@defensoria.go.def.br",
+          "title": "NESC · situação carcerária e política criminal",
+          "source": "https://www2.defensoria.go.def.br/institucional/nucleo-especializado-em-situacao-carceraria-e-politica-criminal/sobre?submenu=46",
+          "note": "Apoio em violações de direitos no cárcere. Ênfase coletiva e atuação individual subsidiária. Selecione quando houver essa questão específica.",
+          "purposes": [
+            "preso",
+            "outro",
+            "localizar"
+          ],
+          "recommend": []
+        }
+      ],
+      "portal": "https://www2.defensoria.go.def.br/",
+      "integrated": {
+        "emails": [
+          "peticionamento-integrado@defensoria.go.def.br"
+        ],
+        "source": "https://www2.defensoria.go.def.br/assets/peticionamento-integrado/Peticionamento-Integrado-ORIENTACOES-EXTERNAS-atualizada.pdf",
+        "note": "A caixa atende dúvidas. A DPE-GO orienta a enviar peças e pedidos de cópias pelo Sistema Integrador das Defensorias Públicas (SID)."
+      }
+    },
+    {
+      "uf": "MA",
+      "name": "Maranhão",
+      "contacts": [
+        {
+          "email": "crc@ma.def.br",
+          "title": "Central de Relacionamento com o Cidadão",
+          "source": "https://defensoria.ma.def.br/dpema/index.php/Publicacoes/centralderelacionamento",
+          "note": "Triagem e consulta de andamento nos sistemas da instituição. Para obter peças sigilosas, confirme o contato do órgão de atuação.",
+          "purposes": [
+            "processo",
+            "localizar"
+          ],
+          "recommend": []
+        },
+        {
+          "email": "coordenacaonep@ma.def.br",
+          "title": "Núcleo de Execução Penal de São Luís",
+          "source": "https://defensoria.ma.def.br/dpema/index.php/Publicacoes/downloadDocumento?nomeArquivo=ea4ef20416f3c8535a194027105464f7.pdf&nomeConteudo=PREG%C3%83O+ELETR%C3%94NICO+N%C2%BA+019%2F2021+-+DPE%2FMA%27%2C+%27315%27%2C%278%27%2C+%27ea4ef20416f3c8535a194027105464f7.pdf",
+          "note": "Coordenação de São Luís. O endereço consta de documento administrativo de 2021. Confirme a caixa com o núcleo antes de encaminhar dados.",
+          "purposes": [],
+          "recommend": []
+        }
+      ],
+      "portal": "https://defensoria.ma.def.br/",
+      "guidance": {
+        "source": "https://defensoria.ma.def.br/dpema/portal/atendimento/atendimento-sao-luis",
+        "label": "Ver os contatos atuais de São Luís",
+        "text": "Para confirmar a unidade de execução penal da capital, o diretório estadual informa (98) 2055-3064 e (98) 99241-9664."
+      },
+      "integrated": {
+        "emails": [
+          "peticionamentointegrado@ma.def.br"
+        ]
+      }
+    },
+    {
+      "uf": "MG",
+      "name": "Minas Gerais",
+      "contacts": [
+        {
+          "email": "sapcriminal@defensoria.mg.def.br",
+          "title": "Atendimento criminal de 1ª instância — capital",
+          "note": "Belo Horizonte · 1ª instância. Varas criminais, júri e auditoria militar.",
+          "source": "https://dev-f.portal.mg.def.br/contatos-para-o-atendimento/",
+          "purposes": [
+            "processo",
+            "outro",
+            "copia"
+          ],
+          "recommend": []
+        },
+        {
+          "email": "desits.criminal@defensoria.mg.def.br",
+          "title": "Urgências criminais de 2ª instância — capital",
+          "note": "Belo Horizonte · apenas urgências criminais de 2ª instância.",
+          "source": "https://dev-f.portal.mg.def.br/contatos-para-o-atendimento/",
+          "purposes": [
+            "processo",
+            "outro",
+            "copia"
+          ],
+          "recommend": []
+        },
+        {
+          "title": "Coordenadoria Estratégica do Sistema Prisional",
+          "email": "cesp@defensoria.mg.def.br",
+          "source": "https://defensoria.mg.def.br/recesso-forense-20-de-dezembro-de-2024-a-6-de-janeiro-de-2025/",
+          "note": "Uso documentado no recesso de 20/12/2024 a 06/01/2025, em execução penal nas comarcas sem plantão próprio. Confirme o fluxo atual.",
+          "purposes": [],
+          "recommend": []
+        }
+      ],
+      "portal": "https://defensoria.mg.def.br/",
+      "integrated": {
+        "emails": [
+          "peticionamento.integrado@defensoria.mg.def.br"
+        ]
+      }
+    },
+    {
+      "uf": "MS",
+      "name": "Mato Grosso do Sul",
+      "contacts": [
+        {
+          "email": "nucrim@defensoria.ms.def.br",
+          "title": "Núcleo Institucional Criminal",
+          "note": "Núcleo de apoio institucional. Confirme se a solicitação integra suas atribuições.",
+          "source": "https://defensoria.ms.def.br/images/repositorio-dpgems/conteudo-nucleos/nucrim/informativos/INFORMATIVO%20-%2016%C2%AAed.%20-%20NUCRIM.pdf",
+          "purposes": [
+            "processo",
+            "preso",
+            "outro",
+            "localizar"
+          ],
+          "recommend": []
+        }
+      ],
+      "portal": "https://www.defensoria.ms.def.br/",
+      "integrated": {
+        "emails": [
+          "peticionamentointegrado@defensoria.ms.def.br"
+        ]
+      }
+    },
+    {
+      "uf": "MT",
+      "name": "Mato Grosso",
+      "contacts": [
+        {
+          "email": "cmprisoes@dp.mt.gov.br",
+          "title": "Comunicação de impedimento à soltura",
+          "note": "Uso específico previsto na IN 09/2026/GAB-SEJUS/MT para certidão negativa de cumprimento de alvará (art. 7º, § 4º).",
+          "source": "https://www.sinfra.mt.gov.br/documents/d/sejus/instrucao-normativa-n-09-2026-gab-sejus-que-institui-procedimentos-para-cumprimento-e-liberacao-de-pessoas-privadas-de-liberdade-1-pdf",
+          "purposes": [],
+          "recommend": []
+        }
+      ],
+      "portal": "https://www.defensoria.mt.def.br/",
+      "integrated": {
+        "emails": [
+          "peticionamentointegrado@dp.mt.gov.br"
+        ]
+      }
+    },
+    {
+      "uf": "PA",
+      "name": "Pará",
+      "contacts": [],
+      "portal": "https://defensoria.pa.def.br/localizar-defensorias",
+      "integrated": {
+        "emails": [
+          "peticionamentointegrado@defensoria.pa.def.br"
+        ]
+      }
+    },
+    {
+      "uf": "PB",
+      "name": "Paraíba",
+      "contacts": [
+        {
+          "email": "necep@defensoria.pb.def.br",
+          "title": "Coordenadoria de Atendimento da Execução Penal e Estabelecimentos Penais",
+          "note": "Núcleo de execução sediado em João Pessoa. Confirme a abrangência territorial.",
+          "source": "https://defensoria.pb.def.br/locais-de-atendimento-da-defensoria-publica/",
+          "purposes": [
+            "execucao",
+            "preso",
+            "copia"
+          ],
+          "recommend": []
+        }
+      ],
+      "portal": "https://defensoria.pb.def.br/",
+      "integrated": {
+        "emails": [
+          "peticionamentointegrado@defensoria.pb.def.br"
+        ]
+      }
+    },
+    {
+      "uf": "PE",
+      "name": "Pernambuco",
+      "contacts": [
+        {
+          "email": "nucleocriminalcapital@defensoria.pe.gov.br",
+          "title": "Núcleo Criminal da Capital",
+          "note": "Recife · núcleo criminal da capital. Para o interior, consulte a unidade da comarca.",
+          "source": "https://www.defensoria.pe.def.br/enderecos/capital/",
+          "purposes": [
+            "processo",
+            "preso",
+            "outro",
+            "localizar",
+            "copia"
+          ],
+          "recommend": []
+        },
+        {
+          "email": "execucoes.penais@defensoria.pe.gov.br",
+          "title": "Núcleo Especializado de Cidadania Criminal e Execução Penal",
+          "note": "Recife · execução penal. Use quando houver questão de execução abrangida pela unidade.",
+          "source": "https://www.defensoria.pe.def.br/enderecos/capital/",
+          "purposes": [
+            "execucao",
+            "preso",
+            "processo",
+            "localizar",
+            "copia"
+          ],
+          "recommend": []
+        }
+      ],
+      "portal": "https://www.defensoria.pe.def.br/",
+      "integrated": {
+        "emails": [
+          "peticionamentointegradodppe@gmail.com"
+        ]
+      }
+    },
+    {
+      "uf": "PI",
+      "name": "Piauí",
+      "contacts": [
+        {
+          "email": "diretoriacriminal@defensoria.pi.def.br",
+          "title": "Diretoria Criminal",
+          "note": "Notícia da ANADEP de 2020; confirmar atualização antes de usar.",
+          "source": "https://anadep.org.br/wtk/pagina/materia?id=46736",
+          "purposes": [
+            "processo",
+            "preso",
+            "outro"
+          ],
+          "recommend": []
+        }
+      ],
+      "portal": "https://www.defensoria.pi.def.br/",
+      "integrated": {
+        "emails": [
+          "peticionamentointegrado@defensoria.pi.def.br"
+        ]
+      }
+    },
+    {
+      "uf": "PR",
+      "name": "Paraná",
+      "contacts": [
+        {
+          "email": "nupep@defensoria.pr.def.br",
+          "title": "Núcleo da Política Criminal e Execução Penal",
+          "note": "Núcleo de apoio especializado em política criminal e execução. Consulte o fluxo para demandas individuais.",
+          "source": "https://www.defensoriapublica.pr.def.br/Pagina/Nucleo-da-Politica-Criminal-e-da-Execucao-Penal",
+          "purposes": [
+            "processo",
+            "preso",
+            "execucao",
+            "outro",
+            "localizar"
+          ],
+          "recommend": []
+        },
+        {
+          "title": "Setor de Execução Penal de Curitiba",
+          "email": "execucao.penal@defensoria.pr.def.br",
+          "source": "https://www.defensoriapublica.pr.def.br/sites/default/arquivos_restritos/files/documento/2026-09/edital_de_abertura_-_setembro-_graduacao_-_execucao_penal.docx_ass_-_estagio_defensoria_-_gdp.pdf",
+          "note": "A coordenação de Curitiba divulgou esta caixa em edital de estágio de 2026. Confirme o canal de atendimento antes de encaminhar documentos de um caso.",
+          "purposes": [],
+          "recommend": []
+        }
+      ],
+      "portal": "https://www.defensoriapublica.pr.def.br/",
+      "guidance": {
+        "text": "Em Curitiba e região metropolitana, a DPE-PR publica os canais de atendimento de execução penal por regime e localidade.",
+        "source": "https://www.defensoriapublica.pr.def.br/Pagina/Execucao-Penal-cumprimento-de-pena",
+        "label": "Consultar o atendimento de execução penal"
+      },
+      "integrated": {
+        "emails": [
+          "peticionamentointegrado@defensoria.pr.def.br"
+        ]
+      }
+    },
+    {
+      "uf": "RJ",
+      "name": "Rio de Janeiro",
+      "contacts": [
+        {
+          "email": "cocrim@defensoria.rj.def.br",
+          "title": "Coordenação Criminal",
+          "note": "Guia de acesso a sistemas · endereço citado em contexto de SEEU. Confirme o fluxo com a unidade.",
+          "source": "https://defensoria.rj.def.br/uploads/arquivos/fff57521b7f6499dbe566604f529fdc3.pdf",
+          "purposes": [],
+          "recommend": []
+        },
+        {
+          "title": "Coordenação do Núcleo do Sistema Penitenciário",
+          "email": "coordenacao.nuspen@defensoria.rj.def.br",
+          "source": "https://defensoria.rj.def.br/uploads/arquivos/52439a571bf643388f93e0ce31c5d7ee.pdf",
+          "note": "Execução e questões penitenciárias no fechado, semiaberto ou medida de segurança de internação. Para presos provisórios sem execução, somente questões penitenciárias.",
+          "purposes": [
+            "preso",
+            "execucao",
+            "localizar"
+          ],
+          "recommend": []
+        },
+        {
+          "title": "Central de audiência de custódia · Benfica",
+          "email": "custodia@defensoria.rj.def.br",
+          "source": "https://defensoria.rj.def.br/uploads/arquivos/52439a571bf643388f93e0ce31c5d7ee.pdf",
+          "note": "Para questões da audiência de custódia atendida por esta central. Confira na fonte a unidade e os horários.",
+          "purposes": [
+            "preso"
+          ],
+          "recommend": []
+        },
+        {
+          "title": "Central de audiência de custódia · Volta Redonda",
+          "email": "apfvoltaredonda@defensoria.rj.def.br",
+          "source": "https://defensoria.rj.def.br/uploads/arquivos/52439a571bf643388f93e0ce31c5d7ee.pdf",
+          "note": "Para questões da audiência de custódia atendida por esta central. Confira na fonte a unidade e os horários.",
+          "purposes": [
+            "preso"
+          ],
+          "recommend": []
+        },
+        {
+          "title": "Central de audiência de custódia · Campos dos Goytacazes",
+          "email": "apfcampos@defensoria.rj.def.br",
+          "source": "https://defensoria.rj.def.br/uploads/arquivos/52439a571bf643388f93e0ce31c5d7ee.pdf",
+          "note": "Para questões da audiência de custódia atendida por esta central. Confira na fonte a unidade e os horários.",
+          "purposes": [
+            "preso"
+          ],
+          "recommend": []
+        },
+        {
+          "title": "1ª DP de Execuções Penais · VEP da capital",
+          "email": "1dpexpen@defensoria.rj.def.br",
+          "source": "https://defensoria.rj.def.br/uploads/arquivos/52439a571bf643388f93e0ce31c5d7ee.pdf",
+          "note": "RG com final 1 ou 2, considerando o algarismo anterior ao dígito verificador. Atendimento da VEP em livramento condicional, regime aberto em PAD ou evasão. Para as demais hipóteses, consulte o guia.",
+          "purposes": [
+            "execucao",
+            "copia"
+          ],
+          "recommend": []
+        },
+        {
+          "title": "2ª DP de Execuções Penais · VEP da capital",
+          "email": "2dpexpen@defensoria.rj.def.br",
+          "source": "https://defensoria.rj.def.br/uploads/arquivos/52439a571bf643388f93e0ce31c5d7ee.pdf",
+          "note": "RG com final 3 ou 4, considerando o algarismo anterior ao dígito verificador. Atendimento da VEP em livramento condicional, regime aberto em PAD ou evasão. Para as demais hipóteses, consulte o guia.",
+          "purposes": [
+            "execucao",
+            "copia"
+          ],
+          "recommend": []
+        },
+        {
+          "title": "3ª DP de Execuções Penais · VEP da capital",
+          "email": "3dpexpen@defensoria.rj.def.br",
+          "source": "https://defensoria.rj.def.br/uploads/arquivos/52439a571bf643388f93e0ce31c5d7ee.pdf",
+          "note": "RG com final 5 ou 6, considerando o algarismo anterior ao dígito verificador. Atendimento da VEP em livramento condicional, regime aberto em PAD ou evasão. Para as demais hipóteses, consulte o guia.",
+          "purposes": [
+            "execucao",
+            "copia"
+          ],
+          "recommend": []
+        },
+        {
+          "title": "4ª DP de Execuções Penais · VEP da capital",
+          "email": "4dpexpen@defensoria.rj.def.br",
+          "source": "https://defensoria.rj.def.br/uploads/arquivos/52439a571bf643388f93e0ce31c5d7ee.pdf",
+          "note": "RG com final 7 ou 8, considerando o algarismo anterior ao dígito verificador. Atendimento da VEP em livramento condicional, regime aberto em PAD ou evasão. Para as demais hipóteses, consulte o guia.",
+          "purposes": [
+            "execucao",
+            "copia"
+          ],
+          "recommend": []
+        },
+        {
+          "title": "5ª DP de Execuções Penais · VEP da capital",
+          "email": "5dpexpen@defensoria.rj.def.br",
+          "source": "https://defensoria.rj.def.br/uploads/arquivos/52439a571bf643388f93e0ce31c5d7ee.pdf",
+          "note": "RG com final 9 ou 0, considerando o algarismo anterior ao dígito verificador. Atendimento da VEP em livramento condicional, regime aberto em PAD ou evasão. Para as demais hipóteses, consulte o guia.",
+          "purposes": [
+            "execucao",
+            "copia"
+          ],
+          "recommend": []
+        },
+        {
+          "title": "6ª DP de Execuções Penais · VEPEMA da capital",
+          "email": "6dpexpen@defensoria.rj.def.br",
+          "source": "https://defensoria.rj.def.br/uploads/arquivos/52439a571bf643388f93e0ce31c5d7ee.pdf",
+          "note": "Todos os finais de RG. Para execução na VEPEMA de penas restritivas de direitos, sursis da pena, medida de segurança ambulatorial ou ANPP.",
+          "purposes": [
+            "execucao",
+            "copia"
+          ],
+          "recommend": []
+        },
+        {
+          "title": "Coordenação das DPs junto às Câmaras Criminais",
+          "email": "coccrim@defensoria.rj.def.br",
+          "source": "https://defensoria.rj.def.br/uploads/arquivos/52439a571bf643388f93e0ce31c5d7ee.pdf",
+          "note": "Segunda instância. Confira a Câmara Criminal responsável pelo recurso.",
+          "purposes": [],
+          "recommend": []
+        },
+        {
+          "title": "Coordenação do Núcleo de Audiências de Custódia",
+          "email": "cocustodia@defensoria.rj.def.br",
+          "source": "https://defensoria.rj.def.br/uploads/arquivos/52439a571bf643388f93e0ce31c5d7ee.pdf",
+          "note": "Coordenação das centrais. Para audiência específica, localize a central que realizou o ato.",
+          "purposes": [],
+          "recommend": []
+        },
+        {
+          "title": "Núcleo Especial de Execução Penal",
+          "email": "neexp@defensoria.rj.def.br",
+          "source": "https://defensoria.rj.def.br/uploads/arquivos/52439a571bf643388f93e0ce31c5d7ee.pdf",
+          "note": "Execução em segundo grau. O encaminhamento é feito internamente pelas Defensorias junto às Câmaras Criminais.",
+          "purposes": [],
+          "recommend": []
+        },
+        {
+          "title": "Núcleo de Investigação Defensiva",
+          "email": "nidef@defensoria.rj.def.br",
+          "source": "https://defensoria.rj.def.br/uploads/arquivos/52439a571bf643388f93e0ce31c5d7ee.pdf",
+          "note": "As solicitações ao núcleo tramitam em caráter restrito pelo SEI.",
+          "purposes": [],
+          "recommend": []
+        },
+        {
+          "title": "Assessoria de Pesquisa Criminal",
+          "email": "asspcrim@defensoria.rj.def.br",
+          "source": "https://defensoria.rj.def.br/uploads/arquivos/52439a571bf643388f93e0ce31c5d7ee.pdf",
+          "note": "Apoio aos órgãos de defesa criminal. O guia orienta a apresentar solicitações pelo Sistema Verde.",
+          "purposes": [],
+          "recommend": []
+        }
+      ],
+      "portal": "https://defensoria.rj.def.br/",
+      "integrated": {
+        "emails": [
+          "peticionamentointegrado@defensoria.rj.def.br"
+        ]
+      }
+    },
+    {
+      "uf": "RN",
+      "name": "Rio Grande do Norte",
+      "contacts": [
+        {
+          "email": "nuap@dpe.rn.def.br",
+          "title": "Núcleo de Assistência ao Preso",
+          "note": "Atuação indicada para Natal; verificar competência.",
+          "source": "https://defensoria.rn.def.br/nucleos/telefones/",
+          "purposes": [
+            "preso",
+            "localizar",
+            "copia"
+          ],
+          "recommend": []
+        },
+        {
+          "email": "nuep@dpe.rn.def.br",
+          "title": "Núcleo de Execução Penal",
+          "note": "Natal, Ceará-Mirim, Paraná e Nísia Floresta; confirmar atribuição.",
+          "source": "https://defensoria.rn.def.br/nucleos/telefones/",
+          "purposes": [
+            "execucao",
+            "preso",
+            "localizar",
+            "copia"
+          ],
+          "recommend": []
+        }
+      ],
+      "portal": "https://www.defensoria.rn.def.br/nucleos/telefones/",
+      "integrated": {
+        "emails": [
+          "peticionamentointegrado@dpe.rn.def.br"
+        ]
+      }
+    },
+    {
+      "uf": "RO",
+      "name": "Rondônia",
+      "contacts": [],
+      "portal": "https://www.defensoria.ro.def.br/",
+      "integrated": {
+        "emails": [
+          "peticionamento@defensoria.ro.def.br",
+          "dpeintegrada@defensoria.ro.def.br"
+        ]
+      }
+    },
+    {
+      "uf": "RR",
+      "name": "Roraima",
+      "contacts": [
+        {
+          "email": "criminal.dpe@rr.def.br",
+          "title": "Sede Criminal de Boa Vista",
+          "source": "https://defensoria.rr.def.br/atendimento_presencial/",
+          "note": "Atendimento criminal na capital. Confirme a unidade responsável para pedidos de outra comarca.",
+          "purposes": [
+            "processo",
+            "preso",
+            "outro",
+            "copia"
+          ],
+          "recommend": []
+        }
+      ],
+      "portal": "https://defensoria.rr.def.br/",
+      "integrated": {
+        "emails": [
+          "peticionamento@rr.def.br"
+        ]
+      }
+    },
+    {
+      "uf": "RS",
+      "name": "Rio Grande do Sul",
+      "contacts": [
+        {
+          "email": "nudecrim@defensoria.rs.def.br",
+          "title": "Núcleo de Defesa Criminal",
+          "note": "Boletim de 2021 · apoio especializado em matéria criminal. Confirme a atualidade. Execução tem núcleo próprio.",
+          "source": "https://www.defensoria.rs.def.br/upload/arquivos/202106/23113643-boletim-nudecrim-maio-2021.pdf",
+          "purposes": [
+            "processo",
+            "outro"
+          ],
+          "recommend": []
+        }
+      ],
+      "portal": "https://www.defensoria.rs.def.br/",
+      "integrated": {
+        "emails": [
+          "peticionamentointegrado@defensoria.rs.def.br"
+        ]
+      }
+    },
+    {
+      "uf": "SC",
+      "name": "Santa Catarina",
+      "contacts": [
+        {
+          "title": "Núcleo Especializado de Política Criminal e Execução Penal",
+          "email": "nupep@defensoria.sc.gov.br",
+          "source": "https://portalelegis.alesc.sc.gov.br/documentos/krg8g/download",
+          "note": "Caixa usada em correspondência do Comitê Estadual de Políticas Penais. O núcleo tem sede em Florianópolis. Confirme onde encaminhar um caso individual.",
+          "purposes": [],
+          "recommend": []
+        }
+      ],
+      "portal": "https://defensoria.sc.def.br/",
+      "integrated": {
+        "emails": [
+          "peticionamento@defensoria.sc.gov.br"
+        ],
+        "note": "Confira na fonte a orientação sobre intimação da DP com atuação no juízo."
+      }
+    },
+    {
+      "uf": "SE",
+      "name": "Sergipe",
+      "contacts": [],
+      "portal": "https://www.defensoria.se.def.br/",
+      "integrated": {
+        "emails": [
+          "peticionamento.integrado@defensoria.se.def.br"
+        ],
+        "source": "https://www.defensoria.se.def.br/?page_id=43367"
+      }
+    },
+    {
+      "uf": "SP",
+      "name": "São Paulo",
+      "contacts": [
+        {
+          "email": "assessoria_criminal@defensoria.sp.def.br",
+          "title": "Assessoria Criminal e Infracional",
+          "note": "Apoio institucional em matéria criminal. Para identificar quem atua em determinada vara ou comarca, peça o contato da unidade responsável.",
+          "source": "https://www.defensoria.sp.def.br/web/guest/institucional/defensoria-publica-geral/assessorias/assessoria-criminal-e-infracional",
+          "purposes": [
+            "processo",
+            "preso",
+            "outro",
+            "localizar"
+          ],
+          "recommend": []
+        },
+        {
+          "title": "Núcleo Especializado de Situação Carcerária",
+          "email": "nucleo.carceraria@defensoria.sp.def.br",
+          "source": "https://www.defensoria.sp.def.br/nucleos-especializados/pagina-inicial-nucleos-especializados/situacao-carceraria",
+          "note": "Núcleo de apoio em questões carcerárias, com atuação sobretudo coletiva. Em caso individual ligado à custódia, você pode pedir indicação da unidade ou do defensor responsável.",
+          "purposes": [
+            "preso",
+            "execucao",
+            "localizar"
+          ],
+          "recommend": []
+        }
+      ],
+      "portal": "https://www.defensoria.sp.def.br/institucional/enderecos-e-telefones",
+      "guidance": {
+        "text": "Para obter peças de um processo ou pedir uma diligência individual, localize a unidade da comarca ou do local de custódia.",
+        "source": "https://www.defensoria.sp.def.br/institucional/enderecos-e-telefones",
+        "label": "Localizar uma unidade da DPESP"
+      },
+      "integrated": {
+        "emails": [
+          "peticionamentointegrado@defensoria.sp.def.br"
+        ]
+      }
+    },
+    {
+      "uf": "TO",
+      "name": "Tocantins",
+      "contacts": [
+        {
+          "email": "nadep@defensoria.to.def.br",
+          "title": "Núcleo de Assistência e Defesa ao Preso",
+          "note": "Atuação especializada, inclusive coletiva. Confira a unidade responsável pelo atendimento individual.",
+          "source": "https://www.defensoria.to.def.br/contatos/nadep-nucleo-especializado-de-assistencia-e-defesa-ao-preso",
+          "purposes": [
+            "preso",
+            "execucao",
+            "outro",
+            "localizar"
+          ],
+          "recommend": []
+        }
+      ],
+      "portal": "https://www.defensoria.to.def.br/",
+      "integrated": {
+        "emails": [
+          "peticionamentointegrado@defensoria.to.def.br"
+        ]
+      }
+    }
+  ],
+  "templates": {
+    "copia": {
+      "subject": "Cooperação entre Defensorias - pedido de cópia de autos ou de peças",
+      "body": "Prezadas(os) colegas,\n\nSolicito, para subsidiar o atendimento pela nossa unidade, cópia de [indique se precisa dos autos integrais ou especifique as peças, como sentença, guia de execução ou cálculo de pena] do processo [número do processo], em trâmite em [vara e comarca/UF].\n\nCaso o compartilhamento deva ocorrer por outro canal institucional, agradeço a indicação do procedimento.\n\nAtenciosamente,\n[assinatura institucional]"
+    },
+    "processo": {
+      "subject": "Cooperação defensorial — solicitação de informações processuais",
+      "body": "Prezadas(os) colegas,\n\nSolicito apoio dessa Defensoria para obter informações sobre o processo [número do processo], em trâmite em [comarca/UF], referente a [nome da pessoa assistida].\n\nPrecisamos de [indicar a informação ou peça necessária]. Caso o feito seja acompanhado por outra unidade, agradeço a indicação do contato responsável.\n\nAtenciosamente,\n[assinatura institucional]"
+    },
+    "preso": {
+      "subject": "Cooperação defensorial — comunicação de prisão e solicitação de atendimento",
+      "body": "Prezadas(os) colegas,\n\nEsta unidade acompanha [nome da pessoa assistida], que se encontra em [local de custódia e município]. O processo de referência é [número do processo, se conhecido].\n\nSolicito apoio para [indicar a providência, por exemplo, entrevista reservada ou comunicação de decisão]. Agradeço o retorno sobre o atendimento.\n\nAtenciosamente,\n[assinatura institucional]"
+    },
+    "execucao": {
+      "subject": "Cooperação defensorial — solicitação de cooperação em execução penal",
+      "body": "Prezadas(os) colegas,\n\nSolicito cooperação na execução penal de [nome da pessoa assistida], processo [número da execução], em trâmite em [comarca/UF].\n\nPara dar continuidade ao atendimento, precisamos de [indicar a providência ou documento, por exemplo, cálculo atualizado, guia ou decisão].\n\nAtenciosamente,\n[assinatura institucional]"
+    },
+    "outro": {
+      "subject": "Cooperação defensorial — pedido de cooperação criminal",
+      "body": "Prezadas(os) colegas,\n\nSolicito a colaboração dessa Defensoria em relação a [descrever brevemente a situação e identificar o caso apenas no necessário].\n\nA providência solicitada é [descrever o pedido]. Caso a atribuição seja de outra unidade, agradeço a indicação do contato responsável.\n\nAtenciosamente,\n[assinatura institucional]"
+    },
+    "localizar": {
+      "subject": "Cooperação entre Defensorias — contato da unidade responsável",
+      "body": "Prezadas(os) colegas,\n\nPoderiam indicar a unidade da Defensoria ou o contato institucional de quem atua em [comarca/UF, vara ou estabelecimento prisional], na área de [matéria]?\n\nGostaria de falar diretamente com a equipe responsável para tratar de uma demanda da nossa unidade.\n\nAgradeço a orientação.\n[assinatura institucional]"
+    }
+  },
+  "corrections": {
+    "email": "",
+    "active": false
+  }
+};
+(() => {
+  "use strict";
+  const $ = id => document.getElementById(id);
+  const states = [...PONTE.states].sort((a, b) => a.name.localeCompare(b.name, "pt-BR"));
+  let selected = null;
+  let recipients = new Set();
+  let copyRevision = 0;
+  const integratedDirectory = "https://www.condege.org.br/portal/servicos/1027/peticionamento-integrado/";
+  const purpose = () => document.querySelector('input[name="purpose"]:checked').value;
+  const normalize = text => text.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  function node(tag, className, text) {
+    const result = document.createElement(tag);
+    if (className) result.className = className;
+    if (text) result.textContent = text;
+    return result;
+  }
+  function anchor(url, title) {
+    const result = node("a", "source", title);
+    result.href = url;
+    result.target = "_blank";
+    result.rel = "noopener noreferrer";
+    return result;
+  }
+  function addresses() {
+    return (selected?.contacts || []).filter(c => eligible(c) && recipients.has(c.email)).map(c => c.email);
+  }
+  function eligible(contact) { return contact.purposes.includes(purpose()); }
+  function contactEntry(c) {
+    const entry = node("div", "catalog-entry");
+    entry.append(node("strong", "", c.title), node("span", "contact-mail", c.email),
+      node("p", "", c.note), anchor(c.source, "Fonte · " + new URL(c.source).hostname));
+    return entry;
+  }
+  function contactGroup(container, title, contacts) {
+    if (!contacts.length) return;
+    container.append(node("h4", "", title), ...contacts.map(contactEntry));
+  }
+  function otherChannels(container, s) {
+    contactGroup(container, "Canais para consulta", s.contacts.filter(c => !c.purposes.length));
+    const procedure = node("div", "catalog-entry");
+    const info = s.integrated;
+    procedure.append(node("h4", "", "Peticionamento integrado"),
+      node("p", "", info.note || "Canal exclusivo do procedimento de cooperação. Confira as condições antes de encaminhar uma peça."));
+    for (const address of info.emails) procedure.append(node("span", "contact-mail", address));
+    procedure.append(anchor(info.source || integratedDirectory, "Consultar o procedimento"));
+    container.append(procedure);
+  }
+  function chooseDefaults() {
+    const candidates = (selected?.contacts || []).filter(eligible);
+    const matches = candidates.length === 1 ? candidates : candidates.filter(c => c.recommend.includes(purpose()));
+    recipients = new Set(matches.length === 1 ? [matches[0].email] : []);
+  }
+  function clearCopy() {
+    copyRevision++;
+    $("manual").hidden = true;
+    $("manual").value = "";
+    $("feedback").textContent = "";
+  }
+  function displayRecipients() {
+    const mails = addresses();
+    $("recipient").textContent = mails.length ? mails.join("\n") : selected ? "Em aberto" : "Selecione uma Defensoria";
+    $("copy-recipient").disabled = !mails.length;
+    $("recipient-warning").hidden = !selected || mails.length === 1;
+    $("recipient-warning").textContent = mails.length > 1
+      ? "Cada órgão marcado receberá o mesmo texto. Confira se todos precisam dos dados."
+      : "Minuta sem destinatário. Indique o órgão competente no seu e-mail antes de enviar.";
+    refreshActions();
+  }
+  function renderContacts() {
+    const box = $("contacts"), sources = $("source-list");
+    box.replaceChildren();
+    $("guidance").replaceChildren();
+    $("guidance").hidden = true;
+    sources.replaceChildren();
+    $("other-contacts").hidden = !selected;
+    $("jump-draft").hidden = !selected;
+    if (!selected) {
+      $("contact-hint").textContent = "Selecione a UF para ver os órgãos disponíveis.";
+      return;
+    }
+    $("other-heading").textContent = "Outros e-mails · " + selected.name;
+    contactGroup(sources, "Outras áreas de atuação", selected.contacts.filter(c => c.purposes.length && !eligible(c)));
+    otherChannels(sources, selected);
+    const candidates = selected.contacts.filter(eligible);
+    $("contact-hint").textContent = !candidates.length
+      ? "Ainda não temos um e-mail confirmado para este tipo de pedido."
+      : recipients.size ? "Destinatário já marcado. Confira a abrangência antes de usar."
+      : "Marque apenas os órgãos com atribuição para o caso. Confira a abrangência de cada contato.";
+    if (selected.guidance || !candidates.length) {
+      const guide = $("guidance");
+      const info = candidates.length ? selected.guidance : null;
+      if (info) guide.append(node("p", "", info.text));
+      guide.append(anchor(info?.source || selected.portal, info?.label || "Abrir o site da Defensoria · " + selected.uf));
+      if (!candidates.length && purpose() === "copia" && selected.contacts.some(c => c.purposes.includes("localizar"))) {
+        const locate = node("button", "btn", "Pedir o contato da unidade responsável");
+        locate.type = "button";
+        locate.onclick = () => {
+          const radio = document.querySelector('input[value="localizar"]');
+          radio.click();
+          radio.focus();
+        };
+        guide.append(document.createElement("br"), locate);
+      }
+      guide.hidden = false;
+    }
+    for (const c of candidates) {
+      const label = node("label", "contact-item");
+      const check = node("input");
+      check.type = "checkbox";
+      check.checked = recipients.has(c.email);
+      check.autocomplete = "off";
+      const info = node("span", "contact-info");
+      info.append(node("strong", "", c.title), node("span", "contact-mail", c.email), node("small", "", c.note));
+      label.append(check, info);
+      check.addEventListener("change", () => {
+        if (check.checked) recipients.add(c.email); else recipients.delete(c.email);
+        $("contact-hint").textContent = recipients.size ? "Seleção manual. Confira os destinatários no campo Para." : "Nenhum destinatário marcado.";
+        clearCopy();
+        displayRecipients();
+      });
+      const item = node("div", "candidate");
+      item.append(label, anchor(c.source, "Consultar fonte"));
+      box.append(item);
+    }
+  }
+  function renderDraft() {
+    clearCopy();
+    const model = PONTE.templates[purpose()];
+    $("subject").textContent = selected ? model.subject : "Escolha a UF de destino.";
+    const body = $("body");
+    body.replaceChildren();
+    if (selected) {
+      for (const part of model.body.split(/(\[[^\]\n]+\])/g)) {
+        body.append(part.startsWith("[") ? node("mark", "fill-in", part) : document.createTextNode(part));
+      }
+    } else {
+      body.textContent = "O modelo aparecerá aqui após a escolha da UF.";
+    }
+    displayRecipients();
+  }
+  function changeDestination() {
+    selected = states.find(s => s.uf === $("dest").value) || null;
+    $("other-contacts").open = false;
+    chooseDefaults();
+    renderContacts();
+    renderDraft();
+  }
+  function refreshActions() {
+    const model = PONTE.templates[purpose()];
+    $("copy-subject").disabled = !selected;
+    $("copy-body").disabled = !selected;
+    $("copy-all").disabled = !selected;
+    // Only public catalog addresses and immutable template constants may reach a URI.
+    const recipientsList = addresses();
+    const urls = {
+      mail: "mailto:" + recipientsList.join(","),
+      gmail: "https://mail.google.com/mail/",
+      outlook: "https://outlook.office.com/mail/deeplink/compose"
+    };
+    for (const provider of Object.keys(urls)) {
+      const a = $("open-" + provider);
+      if (!selected) { a.removeAttribute("href"); a.setAttribute("aria-disabled", "true"); continue; }
+      const params = new URLSearchParams();
+      if (provider === "gmail") { params.set("view","cm"); params.set("fs","1"); }
+      if (provider !== "mail" && recipientsList.length) params.set("to", recipientsList.join(provider === "outlook" ? ";" : ","));
+      params.set(provider === "gmail" ? "su" : "subject", model.subject);
+      params.set("body", provider === "mail" ? model.body.replace(/\n/g, "\r\n") : model.body);
+      const query = params.toString().replace(/\+/g, "%20");
+      a.href = urls[provider] + (query ? "?" + query : "");
+      a.removeAttribute("aria-disabled");
+    }
+    $("shortcut-hint").textContent = selected ? "Abra o modelo na conta institucional ou use os botões de cópia." : "Escolha a UF para habilitar os atalhos.";
+  }
+  for (const s of states) $("dest").add(new Option(s.name + " (" + s.uf + ")", s.uf));
+  $("dest").addEventListener("change", changeDestination);
+  // Native selection and the copy buttons both put plain text on the clipboard.
+  document.querySelector(".message-paper").addEventListener("copy", event => {
+    const selection = window.getSelection();
+    if (!event.clipboardData || !selection || selection.isCollapsed) return;
+    event.clipboardData.setData("text/plain", selection.toString());
+    event.preventDefault();
+  });
+  $("jump-draft").addEventListener("click", () => {
+    $("draft-title").focus({preventScroll:true});
+    document.querySelector(".draft-panel").scrollIntoView();
+  });
+  for (const radio of document.querySelectorAll('input[name="purpose"]')) {
+    radio.autocomplete = "off";
+    radio.addEventListener("change", () => { chooseDefaults(); renderContacts(); renderDraft(); });
+  }
+  async function copy(text) {
+    clearCopy();
+    if (!text) return;
+    const current = copyRevision;
+    try {
+      await navigator.clipboard.writeText(text);
+      if (copyRevision === current) $("feedback").textContent = "Copiado para a área de transferência.";
+    } catch {
+      if (copyRevision !== current) return;
+      $("manual").hidden = false;
+      $("manual").value = text;
+      $("manual").focus();
+      $("manual").select();
+      $("feedback").textContent = "Texto selecionado para cópia manual. Use Copiar no dispositivo.";
+    }
+  }
+  $("copy-recipient").onclick = () => copy(addresses().join(", "));
+  $("copy-subject").onclick = () => copy(PONTE.templates[purpose()].subject);
+  $("copy-body").onclick = () => copy(PONTE.templates[purpose()].body);
+  $("copy-all").onclick = () => copy([addresses().length ? "Para: " + addresses().join(", ") : "", "Assunto: " + PONTE.templates[purpose()].subject, "\n" + PONTE.templates[purpose()].body].filter(Boolean).join("\n"));
+  function directory() {
+    const term = normalize($("search").value.trim());
+    const results = states.filter(s => normalize([s.uf, s.name, ...s.contacts.flatMap(c => [c.title,c.email]), ...s.integrated.emails].join(" ")).includes(term));
+    const list = $("rows");
+    list.replaceChildren();
+    for (const s of results) {
+      const row = node("div","dir-row");
+      row.setAttribute("role","listitem");
+      const name = node("div","state");
+      name.append(node("span","uf",s.uf), node("span","",s.name));
+      const details = node("details", "directory-details");
+      const count = s.contacts.length + s.integrated.emails.length;
+      const summary = node("summary", "", count === 1 ? "Ver 1 e-mail e fonte" : "Ver " + count + " e-mails e fontes");
+      summary.setAttribute("aria-label", summary.textContent + " · " + s.name);
+      const panel = node("div", "directory-contacts");
+      contactGroup(panel, "Destinatários por finalidade", s.contacts.filter(c => c.purposes.length));
+      otherChannels(panel, s);
+      panel.append(anchor(s.portal, "Site da Defensoria · " + s.uf));
+      details.append(summary,panel);
+      if (term && !normalize(s.uf + " " + s.name).includes(term)) details.open = true;
+      const open = node("button","btn","Usar no gerador");
+      open.type = "button";
+      open.setAttribute("aria-label","Usar " + s.name + " no gerador");
+      open.onclick = () => {
+        if ($("dest").value !== s.uf) { $("dest").value = s.uf; changeDestination(); }
+        location.hash = "gerador";
+      };
+      row.append(name, details, open);
+      list.append(row);
+    }
+    if (!results.length) list.append(node("p","empty-search","Nenhum resultado. Tente uma UF, um órgão ou um e-mail."));
+    $("dir-status").textContent = results.length + " UFs encontradas.";
+  }
+  $("search").addEventListener("input", directory);
+  function route(focus = true) {
+    const view = ["#diretorio","#sobre"].includes(location.hash) ? location.hash.slice(1) : "gerador";
+    for (const id of ["gerador","diretorio","sobre"]) {
+      $(id === "gerador" ? "vista-gerador" : id).hidden = view !== id;
+      const a = document.querySelector('.navlinks a[href="#' + id + '"]');
+      if (view === id) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current");
+    }
+    if (focus) {
+      const target = view === "gerador" ? (location.hash === "#gerador" ? $("dest") : $("conteudo")) : $(view === "diretorio" ? "dir-title" : "about-title");
+      target.focus({preventScroll:true});
+      if (target === $("dest")) $("gerador").scrollIntoView(); else window.scrollTo(0,0);
+    }
+  }
+  document.querySelector(".skip").addEventListener("click", e => { e.preventDefault(); $("conteudo").focus(); });
+  window.addEventListener("hashchange", () => route());
+  function reset() {
+    $("dest").value = "";
+    $("search").value = "";
+    document.querySelector('input[value="copia"]').checked = true;
+    changeDestination();
+    directory();
+  }
+  $("reset").onclick = () => { reset(); $("dest").focus(); $("contact-hint").textContent = "Seleção apagada. Selecione uma UF para começar."; };
+  window.addEventListener("pagehide", reset);
+  window.addEventListener("pageshow", () => { reset(); route(false); });
+  if (PONTE.corrections.active && PONTE.corrections.email) {
+    const a = node("a","", "Comunicar uma correção por e-mail");
+    a.href = "mailto:" + PONTE.corrections.email + "?subject=" + encodeURIComponent("Correção do diretório da Ponte") + "&body=" + encodeURIComponent("UF e órgão:\nFonte pública da correção:\n\nSomente informações do diretório.");
+    $("contact-feedback").replaceChildren(a);
+  }
+  reset();
+  route(false);
+})();
+</script>
+</body>
+</html>
