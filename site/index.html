@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
   <meta name="robots" content="noindex,nofollow">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-wou4qIyG4ZI9bWn+6iHbnlH6/U6HshBaJqLO/O9us2o='; style-src 'sha256-I07v/VTbEEgLSNs1Jn2yUkOdoFfAduFIzxWEBg4RKW4='; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SYIYbQKC08YeziqjoHfFkcpWZCrvVjBSRFq43h0Nxds='; style-src 'sha256-I07v/VTbEEgLSNs1Jn2yUkOdoFfAduFIzxWEBg4RKW4='; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
   <link rel="icon" href="data:,">
   <style>
 :root{--paper:#f7f6f0;--ink:#152f35;--sub:#4f6467;--line:#d9e1db;--green:#205c52;--green-dark:#173f39;--light:#e8f0e8;--white:#fff;--gold:#b98843;--warm:#fcf1d9;--radius:16px;--serif:Georgia,'Times New Roman',serif;--sans:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
@@ -1261,8 +1261,8 @@ summary { cursor: pointer; padding-block: 10px; min-height: 44px; color: var(--g
     }
   },
   "corrections": {
-    "email": "",
-    "active": false
+    "email": "ponte@farolexecucaopenal.com.br",
+    "active": true
   }
 };
 (() => {
@@ -1557,7 +1557,7 @@ summary { cursor: pointer; padding-block: 10px; min-height: 44px; color: var(--g
   window.addEventListener("pagehide", reset);
   window.addEventListener("pageshow", () => { reset(); route(false); });
   if (PONTE.corrections.active && PONTE.corrections.email) {
-    const a = node("a","", "Comunicar uma correção por e-mail");
+    const a = node("a", "contact-mail", PONTE.corrections.email);
     a.href = "mailto:" + PONTE.corrections.email + "?subject=" + encodeURIComponent("Correção do diretório da Ponte") + "&body=" + encodeURIComponent("UF e órgão:\nFonte pública da correção:\n\nSomente informações do diretório.");
     $("contact-feedback").replaceChildren(a);
   }

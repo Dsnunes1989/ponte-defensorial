@@ -10,7 +10,7 @@ Abra `site/index.html` no navegador. Selecione Espírito Santo e alterne entre i
 
 - `contatos-publicos.json` reúne 76 caixas funcionais nas 27 UFs. Todos aparecem no gerador. Há 32 contatos com atuação identificada para alguma finalidade, 14 outros contatos públicos e 30 endereços de peticionamento integrado. Cada registro de órgão indica a fonte, a finalidade e os limites documentados. O procedimento de peticionamento integrado usa o diretório público do CONDEGE como fonte padrão e admite fonte estadual específica.
 - `modelos.json` contém seis textos genéricos. Cada modelo inclui espaços entre colchetes para preencher no serviço de e-mail.
-- `correcoes.json` guarda a configuração do canal de correções. Depois de criar e verificar a caixa própria, o mantenedor preenche `email` e define `active` como `true`. O link usa um modelo fixo com UF, órgão e fonte pública.
+- `correcoes.json` configura o endereço de correções exibido na página Sobre. O link abre um e-mail com campos para UF, órgão e fonte pública.
 - `src/` contém o HTML, o CSS, o JavaScript e a configuração de cabeçalhos. Após editar, execute `python build.py` para atualizar o HTML único e os cabeçalhos com hashes CSP em `site/`. O build usa a biblioteca padrão do Python 3.10 ou superior.
 - `test.cjs` exercita a aplicação em Chromium com Playwright para Node. Com Playwright e Chromium disponíveis, execute `node test.cjs`. Para usar um Chrome instalado, defina `CHROMIUM_PATH` com o caminho do executável. A suíte entrega a página em memória, bloqueia tráfego externo e usa dados fictícios.
 

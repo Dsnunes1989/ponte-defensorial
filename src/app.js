@@ -290,7 +290,7 @@
   window.addEventListener("pagehide", reset);
   window.addEventListener("pageshow", () => { reset(); route(false); });
   if (PONTE.corrections.active && PONTE.corrections.email) {
-    const a = node("a","", "Comunicar uma correção por e-mail");
+    const a = node("a", "contact-mail", PONTE.corrections.email);
     a.href = "mailto:" + PONTE.corrections.email + "?subject=" + encodeURIComponent("Correção do diretório da Ponte") + "&body=" + encodeURIComponent("UF e órgão:\nFonte pública da correção:\n\nSomente informações do diretório.");
     $("contact-feedback").replaceChildren(a);
   }

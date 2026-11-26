@@ -179,7 +179,15 @@ async function main() {
     await page.reload();
     assert.equal(await loc("dest").inputValue(),"");
     assert.equal(await loc("copy-body").isDisabled(),true);
-    assert.equal(await loc("contact-feedback").locator("a").count(),0);
+    await page.locator("nav a[href='#sobre']").click();
+    const correctionsLink = loc("contact-feedback").getByRole("link", {name:"ponte@farolexecucaopenal.com.br", exact:true});
+    await correctionsLink.waitFor({state:"visible"});
+    const correctionsUrl = new URL(await correctionsLink.getAttribute("href"));
+    assert.equal(correctionsUrl.protocol, "mailto:");
+    assert.equal(correctionsUrl.pathname, "ponte@farolexecucaopenal.com.br");
+    assert.equal(correctionsUrl.searchParams.get("subject"), "Correção do diretório da Ponte");
+    assert.equal(correctionsUrl.searchParams.get("body"), "UF e órgão:\nFonte pública da correção:\n\nSomente informações do diretório.");
+    await page.locator("#sobre a.back").click();
     assert.equal(await page.locator("form").count(),0);
     assert.deepEqual(outbound,[]);
     assert.deepEqual(errors,[]);
