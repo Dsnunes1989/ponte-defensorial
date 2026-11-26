@@ -238,6 +238,34 @@ summary { cursor: pointer; padding-block: 10px; min-height: 44px; color: var(--g
 .other-contacts > p { color: var(--sub); margin: 0 0 8px; font-size: .875rem; }
 .other-contacts .catalog-entry { min-width: 0; }
 .other-contacts a { display: inline-flex; align-items: center; }
+.intro { padding: 14px 0; display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 18px; }
+.intro h1 { font-size: clamp(1.35rem, 2.3vw, 1.9rem); }
+.intro p { margin: 0; color: var(--sub); font-size: .9rem; }
+#gerador .head { margin-bottom: 12px; }
+.purpose-label { margin-top: 12px; }
+.recipient-heading { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.recipient-heading .jump-draft { margin: 0; }
+.contact-block { margin-top: 16px; padding-top: 12px; }
+.contact-block .notice { margin: 4px 0 9px; }
+#contacts { max-height: min(36vh, 22rem); overflow: auto; padding: 4px; scrollbar-gutter: stable; }
+.channel-heading { font-size: .82rem; color: var(--sub); margin: 8px 0 4px; }
+.channel-heading:first-child { margin-top: 0; }
+.candidate { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: start; gap: 4px; margin: 0 0 5px; }
+.candidate .contact-item { margin: 0; padding: 8px; gap: 8px; }
+.candidate > .source { min-height: 44px; padding-inline: 4px; }
+.contact-item .contact-info small { line-height: 1.35; }
+.draft-top { padding-block: 13px; }
+.draft-content { padding-top: 12px; }
+.status:empty { min-height: 0; margin: 0; }
+@media (max-width: 860px) {
+  .intro { padding: 10px 0; gap: 2px 12px; }
+  .intro p { font-size: .84rem; }
+  #contacts { max-height: min(30vh,16rem); }
+}
+@media (min-width: 450px) and (max-width: 560px) {
+  .nav { display: flex; }
+  .navlinks { display: flex; width: auto; }
+}
 @media(max-width:560px) {
   .directory-details { grid-column: 1 / -1; grid-row: 2; }
 }

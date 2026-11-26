@@ -4,9 +4,10 @@
   const states = [...PONTE.states].sort((a, b) => a.name.localeCompare(b.name, "pt-BR"));
   let selected = null;
   let recipients = new Set();
+  let choices = [];
   let copyRevision = 0;
   const integratedDirectory = "https://www.condege.org.br/portal/servicos/1027/peticionamento-integrado/";
-  const purpose = () => document.querySelector('input[name="purpose"]:checked').value;
+  const purpose = () => $("purpose").value;
   const normalize = text => text.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
   function node(tag, className, text) {
     const result = document.createElement(tag);
@@ -22,9 +23,20 @@
     return result;
   }
   function addresses() {
-    return (selected?.contacts || []).filter(c => eligible(c) && recipients.has(c.email)).map(c => c.email);
+    return choices.filter(c => recipients.has(c.email)).map(c => c.email);
   }
-  function eligible(contact) { return contact.purposes.includes(purpose()); }
+  function needsOrientation() {
+    return choices.some(c => !c.direct && recipients.has(c.email));
+  }
+  function draft() {
+    const model = PONTE.templates[purpose()];
+    if (!needsOrientation()) return model;
+    return {
+      subject: "Cooperação entre Defensorias - orientação para " + model.orientation,
+      body: "Prezadas(os) colegas,\n\nNossa unidade precisa de orientação para " + model.orientation +
+        " em [comarca/UF ou unidade de referência]. Esse pedido pode ser encaminhado a vocês? Se houver outra unidade responsável ou um procedimento próprio, poderiam indicar o contato institucional ou o canal adequado?\n\nAgradeço a colaboração.\n[assinatura institucional]"
+    };
+  }
   function contactEntry(c) {
     const entry = node("div", "catalog-entry");
     entry.append(node("strong", "", c.title), node("span", "contact-mail", c.email),
@@ -46,9 +58,29 @@
     container.append(procedure);
   }
   function chooseDefaults() {
-    const candidates = (selected?.contacts || []).filter(eligible);
-    const matches = candidates.length === 1 ? candidates : candidates.filter(c => c.recommend.includes(purpose()));
-    recipients = new Set(matches.length === 1 ? [matches[0].email] : []);
+    choices = [];
+    recipients = new Set();
+    if (!selected) return;
+    const direct = selected.contacts.filter(c => c.purposes.includes(purpose()));
+    const others = selected.contacts.filter(c => !c.purposes.includes(purpose()));
+    const procedure = selected.integrated;
+    const integrated = procedure.emails.map(email => ({
+      email, title: "Peticionamento integrado", source: procedure.source || integratedDirectory,
+      note: procedure.note || "Caixa do procedimento de peticionamento integrado. Confirme se ele se aplica ao pedido."
+    }));
+    choices = [...direct.map(c => ({...c, direct:true})), ...others, ...integrated];
+    let preferred;
+    if (direct.length) {
+      const recommended = direct.filter(c => c.recommend.includes(purpose()));
+      preferred = direct.length === 1 ? direct[0] : recommended.length === 1 ? recommended[0] : null;
+    } else {
+      preferred = choices.find(c => c.email === selected.orientationEmail);
+      if (!preferred && integrated.length === 1) preferred = integrated[0];
+    }
+    if (preferred) {
+      recipients.add(preferred.email);
+      choices.sort((a,b) => Number(b.email === preferred.email) - Number(a.email === preferred.email));
+    }
   }
   function clearCopy() {
     copyRevision++;
@@ -60,50 +92,43 @@
     const mails = addresses();
     $("recipient").textContent = mails.length ? mails.join("\n") : selected ? "Em aberto" : "Selecione uma Defensoria";
     $("copy-recipient").disabled = !mails.length;
-    $("recipient-warning").hidden = !selected || mails.length === 1;
-    $("recipient-warning").textContent = mails.length > 1
-      ? "Cada órgão marcado receberá o mesmo texto. Confira se todos precisam dos dados."
-      : "Minuta sem destinatário. Indique o órgão competente no seu e-mail antes de enviar.";
+    const warnings = [];
+    if (needsOrientation()) warnings.push("A atribuição para este pedido está por confirmar. A minuta pede orientação. Aguarde o retorno antes de compartilhar dados do caso.");
+    if (mails.length > 1) warnings.push("Todos os órgãos marcados receberão a mesma mensagem.");
+    if (!mails.length) warnings.push("Selecione um contato ou preencha o destinatário no seu e-mail.");
+    $("recipient-warning").hidden = !selected || !warnings.length;
+    $("recipient-warning").textContent = warnings.join(" ");
     refreshActions();
   }
   function renderContacts() {
-    const box = $("contacts"), sources = $("source-list");
+    const box = $("contacts");
     box.replaceChildren();
     $("guidance").replaceChildren();
     $("guidance").hidden = true;
-    sources.replaceChildren();
-    $("other-contacts").hidden = !selected;
+    box.hidden = !selected;
     $("jump-draft").hidden = !selected;
     if (!selected) {
       $("contact-hint").textContent = "Selecione a UF para ver os órgãos disponíveis.";
       return;
     }
-    $("other-heading").textContent = "Outros e-mails · " + selected.name;
-    contactGroup(sources, "Outras áreas de atuação", selected.contacts.filter(c => c.purposes.length && !eligible(c)));
-    otherChannels(sources, selected);
-    const candidates = selected.contacts.filter(eligible);
-    $("contact-hint").textContent = !candidates.length
-      ? "Ainda não temos um e-mail confirmado para este tipo de pedido."
-      : recipients.size ? "Destinatário já marcado. Confira a abrangência antes de usar."
-      : "Marque apenas os órgãos com atribuição para o caso. Confira a abrangência de cada contato.";
-    if (selected.guidance || !candidates.length) {
+    $("contact-hint").textContent = needsOrientation()
+      ? "Canal sugerido para orientação. Confirme se recebe este tipo de pedido."
+      : recipients.size ? "Contato sugerido já marcado. Confira a abrangência."
+      : choices.length ? "Há mais de uma opção. Marque quem deve receber o pedido."
+      : "Ainda não há e-mail público cadastrado para esta UF.";
+    if (selected.guidance || !choices.length || !choices.some(c => c.direct)) {
       const guide = $("guidance");
-      const info = candidates.length ? selected.guidance : null;
+      const info = selected.guidance;
       if (info) guide.append(node("p", "", info.text));
       guide.append(anchor(info?.source || selected.portal, info?.label || "Abrir o site da Defensoria · " + selected.uf));
-      if (!candidates.length && purpose() === "copia" && selected.contacts.some(c => c.purposes.includes("localizar"))) {
-        const locate = node("button", "btn", "Pedir o contato da unidade responsável");
-        locate.type = "button";
-        locate.onclick = () => {
-          const radio = document.querySelector('input[value="localizar"]');
-          radio.click();
-          radio.focus();
-        };
-        guide.append(document.createElement("br"), locate);
-      }
       guide.hidden = false;
     }
-    for (const c of candidates) {
+    let introducedAlternatives = false;
+    for (const c of choices) {
+      if (!c.direct && !introducedAlternatives) {
+        box.append(node("h4", "channel-heading", "Canais para pedir orientação"));
+        introducedAlternatives = true;
+      }
       const label = node("label", "contact-item");
       const check = node("input");
       check.type = "checkbox";
@@ -115,17 +140,18 @@
       check.addEventListener("change", () => {
         if (check.checked) recipients.add(c.email); else recipients.delete(c.email);
         $("contact-hint").textContent = recipients.size ? "Seleção manual. Confira os destinatários no campo Para." : "Nenhum destinatário marcado.";
-        clearCopy();
-        displayRecipients();
+        renderDraft();
       });
       const item = node("div", "candidate");
-      item.append(label, anchor(c.source, "Consultar fonte"));
+      const source = anchor(c.source, "Fonte");
+      source.setAttribute("aria-label", "Consultar fonte de " + c.email);
+      item.append(label, source);
       box.append(item);
     }
   }
   function renderDraft() {
     clearCopy();
-    const model = PONTE.templates[purpose()];
+    const model = draft();
     $("subject").textContent = selected ? model.subject : "Escolha a UF de destino.";
     const body = $("body");
     body.replaceChildren();
@@ -140,13 +166,12 @@
   }
   function changeDestination() {
     selected = states.find(s => s.uf === $("dest").value) || null;
-    $("other-contacts").open = false;
     chooseDefaults();
     renderContacts();
     renderDraft();
   }
   function refreshActions() {
-    const model = PONTE.templates[purpose()];
+    const model = draft();
     $("copy-subject").disabled = !selected;
     $("copy-body").disabled = !selected;
     $("copy-all").disabled = !selected;
@@ -184,10 +209,7 @@
     $("draft-title").focus({preventScroll:true});
     document.querySelector(".draft-panel").scrollIntoView();
   });
-  for (const radio of document.querySelectorAll('input[name="purpose"]')) {
-    radio.autocomplete = "off";
-    radio.addEventListener("change", () => { chooseDefaults(); renderContacts(); renderDraft(); });
-  }
+  $("purpose").addEventListener("change", () => { chooseDefaults(); renderContacts(); renderDraft(); });
   async function copy(text) {
     clearCopy();
     if (!text) return;
@@ -205,9 +227,9 @@
     }
   }
   $("copy-recipient").onclick = () => copy(addresses().join(", "));
-  $("copy-subject").onclick = () => copy(PONTE.templates[purpose()].subject);
-  $("copy-body").onclick = () => copy(PONTE.templates[purpose()].body);
-  $("copy-all").onclick = () => copy([addresses().length ? "Para: " + addresses().join(", ") : "", "Assunto: " + PONTE.templates[purpose()].subject, "\n" + PONTE.templates[purpose()].body].filter(Boolean).join("\n"));
+  $("copy-subject").onclick = () => copy(draft().subject);
+  $("copy-body").onclick = () => copy(draft().body);
+  $("copy-all").onclick = () => copy([addresses().length ? "Para: " + addresses().join(", ") : "", "Assunto: " + draft().subject, "\n" + draft().body].filter(Boolean).join("\n"));
   function directory() {
     const term = normalize($("search").value.trim());
     const results = states.filter(s => normalize([s.uf, s.name, ...s.contacts.flatMap(c => [c.title,c.email]), ...s.integrated.emails].join(" ")).includes(term));
@@ -260,7 +282,7 @@
   function reset() {
     $("dest").value = "";
     $("search").value = "";
-    document.querySelector('input[value="copia"]').checked = true;
+    $("purpose").value = "copia";
     changeDestination();
     directory();
   }

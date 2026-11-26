@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
   <meta name="robots" content="noindex,nofollow">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SGoI/IS00AwJkYm54WZcBzHhE1FEPbjfw26mk5MgrB4='; style-src 'sha256-YgA2kkdycgqno2AT/x2cfWVKFgaanUWkbT5KKPyhqbM='; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-wou4qIyG4ZI9bWn+6iHbnlH6/U6HshBaJqLO/O9us2o='; style-src 'sha256-I07v/VTbEEgLSNs1Jn2yUkOdoFfAduFIzxWEBg4RKW4='; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
   <link rel="icon" href="data:,">
   <style>
 :root{--paper:#f7f6f0;--ink:#152f35;--sub:#4f6467;--line:#d9e1db;--green:#205c52;--green-dark:#173f39;--light:#e8f0e8;--white:#fff;--gold:#b98843;--warm:#fcf1d9;--radius:16px;--serif:Georgia,'Times New Roman',serif;--sans:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
@@ -247,6 +247,34 @@ summary { cursor: pointer; padding-block: 10px; min-height: 44px; color: var(--g
 .other-contacts > p { color: var(--sub); margin: 0 0 8px; font-size: .875rem; }
 .other-contacts .catalog-entry { min-width: 0; }
 .other-contacts a { display: inline-flex; align-items: center; }
+.intro { padding: 14px 0; display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 18px; }
+.intro h1 { font-size: clamp(1.35rem, 2.3vw, 1.9rem); }
+.intro p { margin: 0; color: var(--sub); font-size: .9rem; }
+#gerador .head { margin-bottom: 12px; }
+.purpose-label { margin-top: 12px; }
+.recipient-heading { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.recipient-heading .jump-draft { margin: 0; }
+.contact-block { margin-top: 16px; padding-top: 12px; }
+.contact-block .notice { margin: 4px 0 9px; }
+#contacts { max-height: min(36vh, 22rem); overflow: auto; padding: 4px; scrollbar-gutter: stable; }
+.channel-heading { font-size: .82rem; color: var(--sub); margin: 8px 0 4px; }
+.channel-heading:first-child { margin-top: 0; }
+.candidate { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: start; gap: 4px; margin: 0 0 5px; }
+.candidate .contact-item { margin: 0; padding: 8px; gap: 8px; }
+.candidate > .source { min-height: 44px; padding-inline: 4px; }
+.contact-item .contact-info small { line-height: 1.35; }
+.draft-top { padding-block: 13px; }
+.draft-content { padding-top: 12px; }
+.status:empty { min-height: 0; margin: 0; }
+@media (max-width: 860px) {
+  .intro { padding: 10px 0; gap: 2px 12px; }
+  .intro p { font-size: .84rem; }
+  #contacts { max-height: min(30vh,16rem); }
+}
+@media (min-width: 450px) and (max-width: 560px) {
+  .nav { display: flex; }
+  .navlinks { display: flex; width: auto; }
+}
 @media(max-width:560px) {
   .directory-details { grid-column: 1 / -1; grid-row: 2; }
 }
@@ -263,30 +291,26 @@ summary { cursor: pointer; padding-block: 10px; min-height: 44px; color: var(--g
   </div></header>
   <main class="shell" id="conteudo" tabindex="-1">
     <div id="vista-gerador">
-      <section class="hero"><div><h1>A defesa não termina na fronteira de um estado.</h1><p>Encontre canais públicos das Defensorias e prepare um pedido de cooperação criminal em poucos cliques.</p></div><svg class="route-art" viewBox="0 0 240 145" role="img" aria-label="Ilustração de duas margens ligadas por uma ponte"><path d="M4 113h232" stroke="#bdcfc4" stroke-width="1"/><path d="M10 100h220M40 112V35m160 77V35" stroke="#205c52" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M40 40Q120 142 200 40" stroke="#205c52" stroke-width="2" fill="none"/><path d="M64 67v33m28 -13v13m28 -7v7m28 -13v13m28 -33v33" stroke="#205c52" stroke-width="1.5"/><circle cx="40" cy="26" r="5" fill="#b98843"/><circle cx="200" cy="26" r="5" fill="#b98843"/><path d="M15 120h48m114 0h48" stroke="#b98843" stroke-width="2" stroke-linecap="round"/><text x="120" y="137" text-anchor="middle" font-size="10" fill="#4f6467">Cooperação entre estados</text></svg></section>
+      <header class="intro"><h1>Cooperação entre Defensorias</h1><p>Contatos públicos e modelos de e-mail para pedidos criminais entre estados.</p></header>
       <section class="work" id="gerador" aria-label="Gerador de e-mails">
         <div class="panel">
           <div class="head"><div><h2>Qual Defensoria acionar?</h2><p>Para consultar autos, escolha a UF do processo. Para pedir atendimento no presídio, escolha a UF da custódia.</p></div></div>
           <label class="label" for="dest">Defensoria de destino</label>
           <select id="dest" autocomplete="off"><option value="">Selecione um estado ou o DF</option></select>
-          <fieldset><legend class="label">O que você precisa?</legend><div class="choices">
-<label class="choice"><input type="radio" name="purpose" value="copia" checked><span><strong>Pedir cópia de autos ou de peças</strong><small>Processo integral, sentença, guia ou cálculo de pena</small></span></label>
-<label class="choice"><input type="radio" name="purpose" value="processo"><span><strong>Informações do processo</strong><small>Andamento e informações sobre o feito</small></span></label>
-<label class="choice"><input type="radio" name="purpose" value="preso"><span><strong>Atendimento à pessoa presa</strong><small>Entrevista, documentos e comunicação de prisão</small></span></label>
-<label class="choice"><input type="radio" name="purpose" value="execucao"><span><strong>Execução penal</strong><small>Cálculo, guias, decisões e benefícios</small></span></label>
-<label class="choice"><input type="radio" name="purpose" value="localizar"><span><strong>Localizar a unidade responsável</strong><small>Contato do defensor da comarca, vara ou presídio</small></span></label>
-<label class="choice"><input type="radio" name="purpose" value="outro"><span><strong>Outro pedido criminal</strong><small>Cooperação e encaminhamento</small></span></label></div></fieldset>
+          <label class="label purpose-label" for="purpose">O que você precisa?</label>
+          <select id="purpose" autocomplete="off">
+            <option value="copia">Pedir cópia de autos ou de peças</option>
+            <option value="processo">Informações do processo</option>
+            <option value="preso">Atendimento à pessoa presa</option>
+            <option value="execucao">Execução penal</option>
+            <option value="localizar">Localizar a unidade responsável</option>
+            <option value="outro">Outro pedido criminal</option>
+          </select>
           <section class="contact-block" aria-labelledby="dest-title">
-            <h3 id="dest-title">Destinatários</h3>
+            <div class="recipient-heading"><h3 id="dest-title">Destinatários</h3><button class="btn jump-draft" id="jump-draft" type="button" hidden>Ver minuta</button></div>
             <p id="contact-hint" class="notice" role="status"></p>
-            <div id="contacts"></div>
+            <div id="contacts" role="group" aria-labelledby="dest-title"></div>
             <div id="guidance" class="guidance" hidden></div>
-            <details id="other-contacts" class="other-contacts" hidden>
-              <summary id="other-heading">Outros e-mails da UF</summary>
-              <p>Consulte a finalidade de cada caixa antes de usar.</p>
-              <div id="source-list"></div>
-            </details>
-            <button class="btn jump-draft" id="jump-draft" type="button" hidden>Revisar a minuta</button>
           </section>
         </div>
         <section class="panel draft-panel" aria-labelledby="draft-title">
@@ -338,7 +362,7 @@ summary { cursor: pointer; padding-block: 10px; min-height: 44px; color: var(--g
     </section>
     <noscript><p>Ative o JavaScript para usar o gerador local ou <a href="https://www.condege.org.br/portal/servicos/1027/peticionamento-integrado/">consulte o diretório público do CONDEGE</a>.</p></noscript>
   </main>
-  <footer><div class="shell"><span>Ponte Defensorial · Projeto independente</span><span>Versão 0.4.5</span></div></footer>
+  <footer><div class="shell"><span>Ponte Defensorial · Projeto independente</span><span>Versão 0.4.6</span></div></footer>
   <script>const PONTE = {
   "states": [
     {
@@ -369,7 +393,8 @@ summary { cursor: pointer; padding-block: 10px; min-height: 44px; color: var(--g
         "emails": [
           "peticionamentointegrado.dpeac@gmail.com"
         ]
-      }
+      },
+      "orientationEmail": "coordenacao.criminal@ac.def.br"
     },
     {
       "uf": "AL",
@@ -390,7 +415,8 @@ summary { cursor: pointer; padding-block: 10px; min-height: 44px; color: var(--g
           "gabinete@al.def.br",
           "dpal.gabinete@gmail.com"
         ]
-      }
+      },
+      "orientationEmail": "atendimentodpe@al.def.br"
     },
     {
       "uf": "AM",
@@ -411,7 +437,8 @@ summary { cursor: pointer; padding-block: 10px; min-height: 44px; color: var(--g
           "gabinete@defensoria.am.def.br",
           "corregedoriadpe@defensoria.am.def.br"
         ]
-      }
+      },
+      "orientationEmail": "faleconosco@defensoria.am.def.br"
     },
     {
       "uf": "AP",
@@ -447,7 +474,8 @@ summary { cursor: pointer; padding-block: 10px; min-height: 44px; color: var(--g
         "emails": [
           "pet.ba.integrado@defensoria.ba.def.br"
         ]
-      }
+      },
+      "orientationEmail": "coordenacao.criminal@defensoria.ba.def.br"
     },
     {
       "uf": "CE",
@@ -536,7 +564,8 @@ summary { cursor: pointer; padding-block: 10px; min-height: 44px; color: var(--g
         "emails": [
           "peticionamentointegrado@defensoria.es.def.br"
         ]
-      }
+      },
+      "orientationEmail": "coordenacaopenal@defensoria.es.def.br"
     },
     {
       "uf": "GO",
@@ -598,7 +627,8 @@ summary { cursor: pointer; padding-block: 10px; min-height: 44px; color: var(--g
         "emails": [
           "peticionamentointegrado@ma.def.br"
         ]
-      }
+      },
+      "orientationEmail": "crc@ma.def.br"
     },
     {
       "uf": "MG",
@@ -667,7 +697,8 @@ summary { cursor: pointer; padding-block: 10px; min-height: 44px; color: var(--g
         "emails": [
           "peticionamentointegrado@defensoria.ms.def.br"
         ]
-      }
+      },
+      "orientationEmail": "nucrim@defensoria.ms.def.br"
     },
     {
       "uf": "MT",
@@ -825,7 +856,8 @@ summary { cursor: pointer; padding-block: 10px; min-height: 44px; color: var(--g
         "emails": [
           "peticionamentointegrado@defensoria.pr.def.br"
         ]
-      }
+      },
+      "orientationEmail": "nupep@defensoria.pr.def.br"
     },
     {
       "uf": "RJ",
@@ -1111,7 +1143,8 @@ summary { cursor: pointer; padding-block: 10px; min-height: 44px; color: var(--g
           "peticionamento@defensoria.sc.gov.br"
         ],
         "note": "Confira na fonte a orientação sobre intimação da DP com atuação no juízo."
-      }
+      },
+      "orientationEmail": "nupep@defensoria.sc.gov.br"
     },
     {
       "uf": "SE",
@@ -1165,7 +1198,8 @@ summary { cursor: pointer; padding-block: 10px; min-height: 44px; color: var(--g
         "emails": [
           "peticionamentointegrado@defensoria.sp.def.br"
         ]
-      }
+      },
+      "orientationEmail": "assessoria_criminal@defensoria.sp.def.br"
     },
     {
       "uf": "TO",
@@ -1190,33 +1224,40 @@ summary { cursor: pointer; padding-block: 10px; min-height: 44px; color: var(--g
         "emails": [
           "peticionamentointegrado@defensoria.to.def.br"
         ]
-      }
+      },
+      "orientationEmail": "nadep@defensoria.to.def.br"
     }
   ],
   "templates": {
     "copia": {
       "subject": "Cooperação entre Defensorias - pedido de cópia de autos ou de peças",
-      "body": "Prezadas(os) colegas,\n\nSolicito, para subsidiar o atendimento pela nossa unidade, cópia de [indique se precisa dos autos integrais ou especifique as peças, como sentença, guia de execução ou cálculo de pena] do processo [número do processo], em trâmite em [vara e comarca/UF].\n\nCaso o compartilhamento deva ocorrer por outro canal institucional, agradeço a indicação do procedimento.\n\nAtenciosamente,\n[assinatura institucional]"
+      "body": "Prezadas(os) colegas,\n\nSolicito, para subsidiar o atendimento pela nossa unidade, cópia de [indique se precisa dos autos integrais ou especifique as peças, como sentença, guia de execução ou cálculo de pena] do processo [número do processo], em trâmite em [vara e comarca/UF].\n\nCaso o compartilhamento deva ocorrer por outro canal institucional, agradeço a indicação do procedimento.\n\nAtenciosamente,\n[assinatura institucional]",
+      "orientation": "obter cópia dos autos ou de peças"
     },
     "processo": {
       "subject": "Cooperação defensorial — solicitação de informações processuais",
-      "body": "Prezadas(os) colegas,\n\nSolicito apoio dessa Defensoria para obter informações sobre o processo [número do processo], em trâmite em [comarca/UF], referente a [nome da pessoa assistida].\n\nPrecisamos de [indicar a informação ou peça necessária]. Caso o feito seja acompanhado por outra unidade, agradeço a indicação do contato responsável.\n\nAtenciosamente,\n[assinatura institucional]"
+      "body": "Prezadas(os) colegas,\n\nSolicito apoio dessa Defensoria para obter informações sobre o processo [número do processo], em trâmite em [comarca/UF], referente a [nome da pessoa assistida].\n\nPrecisamos de [indicar a informação ou peça necessária]. Caso o feito seja acompanhado por outra unidade, agradeço a indicação do contato responsável.\n\nAtenciosamente,\n[assinatura institucional]",
+      "orientation": "consultar o andamento de um processo criminal"
     },
     "preso": {
       "subject": "Cooperação defensorial — comunicação de prisão e solicitação de atendimento",
-      "body": "Prezadas(os) colegas,\n\nEsta unidade acompanha [nome da pessoa assistida], que se encontra em [local de custódia e município]. O processo de referência é [número do processo, se conhecido].\n\nSolicito apoio para [indicar a providência, por exemplo, entrevista reservada ou comunicação de decisão]. Agradeço o retorno sobre o atendimento.\n\nAtenciosamente,\n[assinatura institucional]"
+      "body": "Prezadas(os) colegas,\n\nEsta unidade acompanha [nome da pessoa assistida], que se encontra em [local de custódia e município]. O processo de referência é [número do processo, se conhecido].\n\nSolicito apoio para [indicar a providência, por exemplo, entrevista reservada ou comunicação de decisão]. Agradeço o retorno sobre o atendimento.\n\nAtenciosamente,\n[assinatura institucional]",
+      "orientation": "solicitar atendimento a uma pessoa presa"
     },
     "execucao": {
       "subject": "Cooperação defensorial — solicitação de cooperação em execução penal",
-      "body": "Prezadas(os) colegas,\n\nSolicito cooperação na execução penal de [nome da pessoa assistida], processo [número da execução], em trâmite em [comarca/UF].\n\nPara dar continuidade ao atendimento, precisamos de [indicar a providência ou documento, por exemplo, cálculo atualizado, guia ou decisão].\n\nAtenciosamente,\n[assinatura institucional]"
+      "body": "Prezadas(os) colegas,\n\nSolicito cooperação na execução penal de [nome da pessoa assistida], processo [número da execução], em trâmite em [comarca/UF].\n\nPara dar continuidade ao atendimento, precisamos de [indicar a providência ou documento, por exemplo, cálculo atualizado, guia ou decisão].\n\nAtenciosamente,\n[assinatura institucional]",
+      "orientation": "encaminhar um pedido de execução penal"
     },
     "outro": {
       "subject": "Cooperação defensorial — pedido de cooperação criminal",
-      "body": "Prezadas(os) colegas,\n\nSolicito a colaboração dessa Defensoria em relação a [descrever brevemente a situação e identificar o caso apenas no necessário].\n\nA providência solicitada é [descrever o pedido]. Caso a atribuição seja de outra unidade, agradeço a indicação do contato responsável.\n\nAtenciosamente,\n[assinatura institucional]"
+      "body": "Prezadas(os) colegas,\n\nSolicito a colaboração dessa Defensoria em relação a [descrever brevemente a situação e identificar o caso apenas no necessário].\n\nA providência solicitada é [descrever o pedido]. Caso a atribuição seja de outra unidade, agradeço a indicação do contato responsável.\n\nAtenciosamente,\n[assinatura institucional]",
+      "orientation": "encaminhar um pedido de cooperação criminal"
     },
     "localizar": {
       "subject": "Cooperação entre Defensorias — contato da unidade responsável",
-      "body": "Prezadas(os) colegas,\n\nPoderiam indicar a unidade da Defensoria ou o contato institucional de quem atua em [comarca/UF, vara ou estabelecimento prisional], na área de [matéria]?\n\nGostaria de falar diretamente com a equipe responsável para tratar de uma demanda da nossa unidade.\n\nAgradeço a orientação.\n[assinatura institucional]"
+      "body": "Prezadas(os) colegas,\n\nPoderiam indicar a unidade da Defensoria ou o contato institucional de quem atua em [comarca/UF, vara ou estabelecimento prisional], na área de [matéria]?\n\nGostaria de falar diretamente com a equipe responsável para tratar de uma demanda da nossa unidade.\n\nAgradeço a orientação.\n[assinatura institucional]",
+      "orientation": "localizar a unidade responsável"
     }
   },
   "corrections": {
@@ -1230,9 +1271,10 @@ summary { cursor: pointer; padding-block: 10px; min-height: 44px; color: var(--g
   const states = [...PONTE.states].sort((a, b) => a.name.localeCompare(b.name, "pt-BR"));
   let selected = null;
   let recipients = new Set();
+  let choices = [];
   let copyRevision = 0;
   const integratedDirectory = "https://www.condege.org.br/portal/servicos/1027/peticionamento-integrado/";
-  const purpose = () => document.querySelector('input[name="purpose"]:checked').value;
+  const purpose = () => $("purpose").value;
   const normalize = text => text.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
   function node(tag, className, text) {
     const result = document.createElement(tag);
@@ -1248,9 +1290,20 @@ summary { cursor: pointer; padding-block: 10px; min-height: 44px; color: var(--g
     return result;
   }
   function addresses() {
-    return (selected?.contacts || []).filter(c => eligible(c) && recipients.has(c.email)).map(c => c.email);
+    return choices.filter(c => recipients.has(c.email)).map(c => c.email);
   }
-  function eligible(contact) { return contact.purposes.includes(purpose()); }
+  function needsOrientation() {
+    return choices.some(c => !c.direct && recipients.has(c.email));
+  }
+  function draft() {
+    const model = PONTE.templates[purpose()];
+    if (!needsOrientation()) return model;
+    return {
+      subject: "Cooperação entre Defensorias - orientação para " + model.orientation,
+      body: "Prezadas(os) colegas,\n\nNossa unidade precisa de orientação para " + model.orientation +
+        " em [comarca/UF ou unidade de referência]. Esse pedido pode ser encaminhado a vocês? Se houver outra unidade responsável ou um procedimento próprio, poderiam indicar o contato institucional ou o canal adequado?\n\nAgradeço a colaboração.\n[assinatura institucional]"
+    };
+  }
   function contactEntry(c) {
     const entry = node("div", "catalog-entry");
     entry.append(node("strong", "", c.title), node("span", "contact-mail", c.email),
@@ -1272,9 +1325,29 @@ summary { cursor: pointer; padding-block: 10px; min-height: 44px; color: var(--g
     container.append(procedure);
   }
   function chooseDefaults() {
-    const candidates = (selected?.contacts || []).filter(eligible);
-    const matches = candidates.length === 1 ? candidates : candidates.filter(c => c.recommend.includes(purpose()));
-    recipients = new Set(matches.length === 1 ? [matches[0].email] : []);
+    choices = [];
+    recipients = new Set();
+    if (!selected) return;
+    const direct = selected.contacts.filter(c => c.purposes.includes(purpose()));
+    const others = selected.contacts.filter(c => !c.purposes.includes(purpose()));
+    const procedure = selected.integrated;
+    const integrated = procedure.emails.map(email => ({
+      email, title: "Peticionamento integrado", source: procedure.source || integratedDirectory,
+      note: procedure.note || "Caixa do procedimento de peticionamento integrado. Confirme se ele se aplica ao pedido."
+    }));
+    choices = [...direct.map(c => ({...c, direct:true})), ...others, ...integrated];
+    let preferred;
+    if (direct.length) {
+      const recommended = direct.filter(c => c.recommend.includes(purpose()));
+      preferred = direct.length === 1 ? direct[0] : recommended.length === 1 ? recommended[0] : null;
+    } else {
+      preferred = choices.find(c => c.email === selected.orientationEmail);
+      if (!preferred && integrated.length === 1) preferred = integrated[0];
+    }
+    if (preferred) {
+      recipients.add(preferred.email);
+      choices.sort((a,b) => Number(b.email === preferred.email) - Number(a.email === preferred.email));
+    }
   }
   function clearCopy() {
     copyRevision++;
@@ -1286,50 +1359,43 @@ summary { cursor: pointer; padding-block: 10px; min-height: 44px; color: var(--g
     const mails = addresses();
     $("recipient").textContent = mails.length ? mails.join("\n") : selected ? "Em aberto" : "Selecione uma Defensoria";
     $("copy-recipient").disabled = !mails.length;
-    $("recipient-warning").hidden = !selected || mails.length === 1;
-    $("recipient-warning").textContent = mails.length > 1
-      ? "Cada órgão marcado receberá o mesmo texto. Confira se todos precisam dos dados."
-      : "Minuta sem destinatário. Indique o órgão competente no seu e-mail antes de enviar.";
+    const warnings = [];
+    if (needsOrientation()) warnings.push("A atribuição para este pedido está por confirmar. A minuta pede orientação. Aguarde o retorno antes de compartilhar dados do caso.");
+    if (mails.length > 1) warnings.push("Todos os órgãos marcados receberão a mesma mensagem.");
+    if (!mails.length) warnings.push("Selecione um contato ou preencha o destinatário no seu e-mail.");
+    $("recipient-warning").hidden = !selected || !warnings.length;
+    $("recipient-warning").textContent = warnings.join(" ");
     refreshActions();
   }
   function renderContacts() {
-    const box = $("contacts"), sources = $("source-list");
+    const box = $("contacts");
     box.replaceChildren();
     $("guidance").replaceChildren();
     $("guidance").hidden = true;
-    sources.replaceChildren();
-    $("other-contacts").hidden = !selected;
+    box.hidden = !selected;
     $("jump-draft").hidden = !selected;
     if (!selected) {
       $("contact-hint").textContent = "Selecione a UF para ver os órgãos disponíveis.";
       return;
     }
-    $("other-heading").textContent = "Outros e-mails · " + selected.name;
-    contactGroup(sources, "Outras áreas de atuação", selected.contacts.filter(c => c.purposes.length && !eligible(c)));
-    otherChannels(sources, selected);
-    const candidates = selected.contacts.filter(eligible);
-    $("contact-hint").textContent = !candidates.length
-      ? "Ainda não temos um e-mail confirmado para este tipo de pedido."
-      : recipients.size ? "Destinatário já marcado. Confira a abrangência antes de usar."
-      : "Marque apenas os órgãos com atribuição para o caso. Confira a abrangência de cada contato.";
-    if (selected.guidance || !candidates.length) {
+    $("contact-hint").textContent = needsOrientation()
+      ? "Canal sugerido para orientação. Confirme se recebe este tipo de pedido."
+      : recipients.size ? "Contato sugerido já marcado. Confira a abrangência."
+      : choices.length ? "Há mais de uma opção. Marque quem deve receber o pedido."
+      : "Ainda não há e-mail público cadastrado para esta UF.";
+    if (selected.guidance || !choices.length || !choices.some(c => c.direct)) {
       const guide = $("guidance");
-      const info = candidates.length ? selected.guidance : null;
+      const info = selected.guidance;
       if (info) guide.append(node("p", "", info.text));
       guide.append(anchor(info?.source || selected.portal, info?.label || "Abrir o site da Defensoria · " + selected.uf));
-      if (!candidates.length && purpose() === "copia" && selected.contacts.some(c => c.purposes.includes("localizar"))) {
-        const locate = node("button", "btn", "Pedir o contato da unidade responsável");
-        locate.type = "button";
-        locate.onclick = () => {
-          const radio = document.querySelector('input[value="localizar"]');
-          radio.click();
-          radio.focus();
-        };
-        guide.append(document.createElement("br"), locate);
-      }
       guide.hidden = false;
     }
-    for (const c of candidates) {
+    let introducedAlternatives = false;
+    for (const c of choices) {
+      if (!c.direct && !introducedAlternatives) {
+        box.append(node("h4", "channel-heading", "Canais para pedir orientação"));
+        introducedAlternatives = true;
+      }
       const label = node("label", "contact-item");
       const check = node("input");
       check.type = "checkbox";
@@ -1341,17 +1407,18 @@ summary { cursor: pointer; padding-block: 10px; min-height: 44px; color: var(--g
       check.addEventListener("change", () => {
         if (check.checked) recipients.add(c.email); else recipients.delete(c.email);
         $("contact-hint").textContent = recipients.size ? "Seleção manual. Confira os destinatários no campo Para." : "Nenhum destinatário marcado.";
-        clearCopy();
-        displayRecipients();
+        renderDraft();
       });
       const item = node("div", "candidate");
-      item.append(label, anchor(c.source, "Consultar fonte"));
+      const source = anchor(c.source, "Fonte");
+      source.setAttribute("aria-label", "Consultar fonte de " + c.email);
+      item.append(label, source);
       box.append(item);
     }
   }
   function renderDraft() {
     clearCopy();
-    const model = PONTE.templates[purpose()];
+    const model = draft();
     $("subject").textContent = selected ? model.subject : "Escolha a UF de destino.";
     const body = $("body");
     body.replaceChildren();
@@ -1366,13 +1433,12 @@ summary { cursor: pointer; padding-block: 10px; min-height: 44px; color: var(--g
   }
   function changeDestination() {
     selected = states.find(s => s.uf === $("dest").value) || null;
-    $("other-contacts").open = false;
     chooseDefaults();
     renderContacts();
     renderDraft();
   }
   function refreshActions() {
-    const model = PONTE.templates[purpose()];
+    const model = draft();
     $("copy-subject").disabled = !selected;
     $("copy-body").disabled = !selected;
     $("copy-all").disabled = !selected;
@@ -1410,10 +1476,7 @@ summary { cursor: pointer; padding-block: 10px; min-height: 44px; color: var(--g
     $("draft-title").focus({preventScroll:true});
     document.querySelector(".draft-panel").scrollIntoView();
   });
-  for (const radio of document.querySelectorAll('input[name="purpose"]')) {
-    radio.autocomplete = "off";
-    radio.addEventListener("change", () => { chooseDefaults(); renderContacts(); renderDraft(); });
-  }
+  $("purpose").addEventListener("change", () => { chooseDefaults(); renderContacts(); renderDraft(); });
   async function copy(text) {
     clearCopy();
     if (!text) return;
@@ -1431,9 +1494,9 @@ summary { cursor: pointer; padding-block: 10px; min-height: 44px; color: var(--g
     }
   }
   $("copy-recipient").onclick = () => copy(addresses().join(", "));
-  $("copy-subject").onclick = () => copy(PONTE.templates[purpose()].subject);
-  $("copy-body").onclick = () => copy(PONTE.templates[purpose()].body);
-  $("copy-all").onclick = () => copy([addresses().length ? "Para: " + addresses().join(", ") : "", "Assunto: " + PONTE.templates[purpose()].subject, "\n" + PONTE.templates[purpose()].body].filter(Boolean).join("\n"));
+  $("copy-subject").onclick = () => copy(draft().subject);
+  $("copy-body").onclick = () => copy(draft().body);
+  $("copy-all").onclick = () => copy([addresses().length ? "Para: " + addresses().join(", ") : "", "Assunto: " + draft().subject, "\n" + draft().body].filter(Boolean).join("\n"));
   function directory() {
     const term = normalize($("search").value.trim());
     const results = states.filter(s => normalize([s.uf, s.name, ...s.contacts.flatMap(c => [c.title,c.email]), ...s.integrated.emails].join(" ")).includes(term));
@@ -1486,7 +1549,7 @@ summary { cursor: pointer; padding-block: 10px; min-height: 44px; color: var(--g
   function reset() {
     $("dest").value = "";
     $("search").value = "";
-    document.querySelector('input[value="copia"]').checked = true;
+    $("purpose").value = "copia";
     changeDestination();
     directory();
   }

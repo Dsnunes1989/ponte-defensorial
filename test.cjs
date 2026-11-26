@@ -28,60 +28,59 @@ async function main() {
     page.on("pageerror", e => errors.push(String(e)));
     page.on("console", m => { if (m.type()==="error") errors.push(m.text()); });
     const loc = id => page.locator("#" + id);
-    const radio = key => page.locator('input[name="purpose"][value="' + key + '"]');
+    const setPurpose = key => loc("purpose").selectOption(key);
     const checks = page.locator("#contacts input");
     const providerIds = ["open-mail","open-gmail","open-outlook"];
     const links = () => Promise.all(providerIds.map(id => loc(id).getAttribute("href")));
     await page.goto(url);
-    assert(await radio("copia").isChecked());
+    assert.equal(await loc("purpose").inputValue(),"copia");
     assert.equal(await loc("dest").locator("option").count(),28);
     assert.equal(await loc("copy-all").isDisabled(),true);
     for (const s of states) {
       await loc("dest").selectOption(s.uf);
       for (const p of Object.keys(templates)) {
-        await radio(p).check();
-        const candidates = s.contacts.filter(c => c.purposes.includes(p));
-        assert.equal(await checks.count(),candidates.length,s.uf + " " + p);
-        const exact = candidates.length === 1 ? candidates : candidates.filter(c => c.recommend.includes(p));
-        const initial = exact.length === 1 ? exact[0].email : "";
-        assert.equal(await page.locator("#contacts :checked").count(),initial ? 1 : 0);
-        const initialTo = new URL(await loc("open-mail").getAttribute("href")).pathname;
-        assert.equal(decodeURIComponent(initialTo),initial);
-        assert.equal(await loc("body").textContent(),templates[p].body);
-        assert.deepEqual(await loc("body").locator("mark").allTextContents(),templates[p].body.match(/\[[^\]]+\]/g));
-        await loc("other-heading").evaluate(el=>{if(!el.parentElement.open) el.click()});
-        const visibleMails = await page.locator("#vista-gerador .contact-mail:visible").allTextContents();
-        assert.deepEqual(visibleMails.sort(),[...s.contacts.map(c=>c.email),...s.integrated.emails].sort());
-        if (!candidates.length) {
-          assert.equal(await loc("guidance").locator("a").count(),1);
-          assert.equal(await loc("guidance").locator("a").getAttribute("href"),s.portal);
-          assert((await loc("contact-hint").textContent()).includes("não temos um e-mail confirmado"));
-        }
-        for (const [i,c] of candidates.entries()) {
-          await checks.nth(i).check();
-          assert((await loc("recipient").innerText()).includes(c.email));
-          assert(await loc("contacts").locator('a[href="' + c.source + '"]').count());
-        }
-        for (const href of await links()) {
+        await setPurpose(p);
+        const direct = s.contacts.filter(c => c.purposes.includes(p));
+        const allEmails = [...s.contacts.map(c=>c.email), ...s.integrated.emails];
+        const cards = loc("contacts").locator(".candidate");
+        assert.equal(await checks.count(),allEmails.length);
+        const shown = await cards.locator(".contact-mail").allTextContents();
+        assert.deepEqual([...shown].sort(),[...allEmails].sort());
+        const sources = await cards.locator(".source").evaluateAll(links=>links.map(a=>a.href));
+        shown.forEach((mail,index)=>{
+          assert.equal(sources[index],s.contacts.find(c=>c.email===mail)?.source || s.integrated.source || publicDirectory);
+        });
+        const rec = direct.length === 1 ? direct : direct.filter(c=>c.recommend.includes(p));
+        const expected = direct.length ? (rec.length === 1 ? rec[0].email : "") :
+          (s.orientationEmail || (s.integrated.emails.length === 1 ? s.integrated.emails[0] : ""));
+        const marked = await loc("contacts").locator("input:checked").count();
+        assert.equal(marked,expected ? 1 : 0,s.uf + " " + p);
+        const body = await loc("body").textContent();
+        const sub = await loc("subject").textContent();
+        if (expected && !direct.length) {
+          assert(body.includes(templates[p].orientation));
+          assert(!/número do processo|nome da pessoa assistida/.test(body));
+          assert(await loc("recipient-warning").isVisible());
+        } else assert.equal(body,templates[p].body);
+        for(const href of await links()) {
           const target = new URL(href);
           const to = target.protocol === "mailto:" ? decodeURIComponent(target.pathname) : target.searchParams.get("to") || "";
-          const chosen = to.split(/[,;]/).filter(Boolean);
-          assert.deepEqual(chosen,candidates.map(c=>c.email),s.uf + " " + p);
+          assert.equal(to,expected);
+          assert.equal(target.searchParams.get("body").replace(/\r\n/g,"\n"),body);
+          assert.equal(target.searchParams.get("su") || target.searchParams.get("subject"),sub);
         }
+        assert.deepEqual(await loc("body").locator("mark").allTextContents(),body.match(/\[[^\]]+\]/g));
       }
     }
     console.log("PASS: 27 UFs × 6 finalidades, fontes, seleção manual e regra de recomendação.");
     await loc("dest").selectOption("PE");
-    await radio("processo").check();
-    assert.equal(await checks.count(),2);
-    for (const c of await checks.all()) await c.check();
+    await setPurpose("processo");
+    for (const c of states.find(s=>s.uf==="PE").contacts) await loc("contacts").getByRole("checkbox",{name:new RegExp(c.email)}).check();
     const mails = states.find(s=>s.uf==="PE").contacts.map(c=>c.email);
     for (const href of await links()) {
       assert(mails.every(email => decodeURIComponent(href).includes(email)));
       assert(new URL(href).searchParams.get("body").includes("Prezadas"));
     }
-    await loc("other-heading").click();
-    assert(await loc("other-contacts").evaluate(el=>el.open && !!el.closest(".contact-block")));
     assert.equal(await page.locator("#contacts :checked").count(),2);
     assert.equal(await page.locator('#gerador input:not([type=radio]):not([type=checkbox]), #gerador textarea:not([readonly]), #gerador [contenteditable=true]').count(),0);
     const body = templates.processo.body;
@@ -117,11 +116,11 @@ async function main() {
     assert.equal(await loc("body").textContent(),body);
     assert.equal(await page.locator("#contacts :checked").count(),2);
     assert.equal(await loc("subject").textContent(),templates.processo.subject);
-    await radio("execucao").check();
+    await setPurpose("execucao");
     assert.equal(await page.locator("#contacts :checked").count(),1);
     await checks.first().uncheck();
     assert.equal(new URL(await loc("open-mail").getAttribute("href")).pathname,"");
-    await radio("processo").check();
+    await setPurpose("processo");
     assert.equal(await loc("body").textContent(),body);
     await loc("copy-body").click();
     await loc("feedback").filter({hasText:"Copiado"}).waitFor();
@@ -155,20 +154,28 @@ async function main() {
         await page.screenshot({path:path.join(process.env.PONTE_SCREENSHOTS, "ponte-" + width + ".png")});
       }
     }
-    await loc("dest").selectOption("CE");
-    await radio("execucao").check();
-    assert.equal(await checks.count(),0);
-    assert((await loc("source-list").textContent()).includes("Recebe documentação"));
-    for (const href of await links()) assert(!decodeURIComponent(href).includes("nudep@"));
-    await loc("dest").selectOption("AM");
-    assert.equal(await checks.count(),0);
-    assert.equal(await loc("guidance").locator("a").getAttribute("href"),"https://defensoria.am.def.br/");
-    await loc("other-heading").click();
-    assert(await loc("source-list").getByText("faleconosco@defensoria.am.def.br",{exact:true}).isVisible());
-    for (const uf of ["SC","MG","SE","RJ"]) {
-      await loc("dest").selectOption(uf);
-      assert.equal(await page.locator("#contacts :checked").count(),0);
+    await loc("dest").selectOption("PE");
+    await setPurpose("execucao");
+    const special = loc("contacts").getByRole("checkbox",{name:/peticionamento integrado/i});
+    await special.check();
+    const indirectBody = await loc("body").textContent();
+    assert(indirectBody.includes("orientação"));
+    assert.equal(await loc("contacts").locator("input:checked").count(),2);
+    assert((await loc("recipient-warning").textContent()).includes("mesma mensagem"));
+    await loc("copy-body").click();
+    assert.equal(await loc("manual").inputValue(),indirectBody);
+    for (const href of await links()) {
+      assert.equal(new URL(href).searchParams.get("body").replace(/\r\n/g,"\n"),indirectBody);
+      assert(decodeURIComponent(href).includes("peticionamentointegradodppe@"));
     }
+    await special.uncheck();
+    assert.equal(await loc("body").textContent(),templates.execucao.body);
+    await loc("dest").selectOption("AM");
+    assert.equal(await loc("contacts").locator("input:checked").count(),1);
+    assert.equal(await loc("recipient").textContent(),"faleconosco@defensoria.am.def.br");
+    assert(await loc("guidance").locator('a[href="https://defensoria.am.def.br/"]').count());
+    await loc("dest").selectOption("RO");
+    assert.equal(await loc("contacts").locator("input:checked").count(),0);
     await page.reload();
     assert.equal(await loc("dest").inputValue(),"");
     assert.equal(await loc("copy-body").isDisabled(),true);
@@ -177,14 +184,9 @@ async function main() {
     assert.deepEqual(outbound,[]);
     assert.deepEqual(errors,[]);
     await loc("dest").selectOption("SP");
-    assert(await radio("copia").isChecked());
-    assert.equal(await checks.count(),0);
-    assert.equal((await loc("subject").textContent()),templates.copia.subject);
-    for (const href of await links()) assert.equal(new URL(href).searchParams.get("body").replace(/\r\n/g,"\n"),templates.copia.body);
-    await loc("guidance").getByRole("button",{name:"Pedir o contato da unidade responsável"}).click();
-    assert(await radio("localizar").isChecked());
-    assert.equal(await checks.count(),2);
-    assert.equal(await page.locator("#contacts :checked").count(),0);
+    assert.equal(await loc("purpose").inputValue(),"copia");
+    assert.equal(await checks.count(),3);
+    assert.equal(await loc("recipient").textContent(),"assessoria_criminal@defensoria.sp.def.br");
     const request = (await loc("body").textContent());
     assert(!/nome da pessoa|número do processo/i.test(request));
     for (const href of await links()) assert.equal(new URL(href).searchParams.get("body").replace(/\r\n/g,"\n"),request);
@@ -211,7 +213,7 @@ async function main() {
     assert(await touch.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
     await touch.locator("#diretorio a.back").tap();
     await touch.locator("#dest").selectOption("ES");
-    await touch.locator('input[value="execucao"]').tap();
+    await touch.locator("#purpose").selectOption("execucao");
     assert((await touch.locator("#recipient").innerText()).includes("coordenacaoep@"));
     await touch.locator("#jump-draft").tap();
     assert(await touch.locator("#draft-title").evaluate(el => document.activeElement === el));

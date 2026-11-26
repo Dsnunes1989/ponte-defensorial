@@ -20,30 +20,26 @@
   </div></header>
   <main class="shell" id="conteudo" tabindex="-1">
     <div id="vista-gerador">
-      <section class="hero"><div><h1>A defesa não termina na fronteira de um estado.</h1><p>Encontre canais públicos das Defensorias e prepare um pedido de cooperação criminal em poucos cliques.</p></div><svg class="route-art" viewBox="0 0 240 145" role="img" aria-label="Ilustração de duas margens ligadas por uma ponte"><path d="M4 113h232" stroke="#bdcfc4" stroke-width="1"/><path d="M10 100h220M40 112V35m160 77V35" stroke="#205c52" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M40 40Q120 142 200 40" stroke="#205c52" stroke-width="2" fill="none"/><path d="M64 67v33m28 -13v13m28 -7v7m28 -13v13m28 -33v33" stroke="#205c52" stroke-width="1.5"/><circle cx="40" cy="26" r="5" fill="#b98843"/><circle cx="200" cy="26" r="5" fill="#b98843"/><path d="M15 120h48m114 0h48" stroke="#b98843" stroke-width="2" stroke-linecap="round"/><text x="120" y="137" text-anchor="middle" font-size="10" fill="#4f6467">Cooperação entre estados</text></svg></section>
+      <header class="intro"><h1>Cooperação entre Defensorias</h1><p>Contatos públicos e modelos de e-mail para pedidos criminais entre estados.</p></header>
       <section class="work" id="gerador" aria-label="Gerador de e-mails">
         <div class="panel">
           <div class="head"><div><h2>Qual Defensoria acionar?</h2><p>Para consultar autos, escolha a UF do processo. Para pedir atendimento no presídio, escolha a UF da custódia.</p></div></div>
           <label class="label" for="dest">Defensoria de destino</label>
           <select id="dest" autocomplete="off"><option value="">Selecione um estado ou o DF</option></select>
-          <fieldset><legend class="label">O que você precisa?</legend><div class="choices">
-<label class="choice"><input type="radio" name="purpose" value="copia" checked><span><strong>Pedir cópia de autos ou de peças</strong><small>Processo integral, sentença, guia ou cálculo de pena</small></span></label>
-<label class="choice"><input type="radio" name="purpose" value="processo"><span><strong>Informações do processo</strong><small>Andamento e informações sobre o feito</small></span></label>
-<label class="choice"><input type="radio" name="purpose" value="preso"><span><strong>Atendimento à pessoa presa</strong><small>Entrevista, documentos e comunicação de prisão</small></span></label>
-<label class="choice"><input type="radio" name="purpose" value="execucao"><span><strong>Execução penal</strong><small>Cálculo, guias, decisões e benefícios</small></span></label>
-<label class="choice"><input type="radio" name="purpose" value="localizar"><span><strong>Localizar a unidade responsável</strong><small>Contato do defensor da comarca, vara ou presídio</small></span></label>
-<label class="choice"><input type="radio" name="purpose" value="outro"><span><strong>Outro pedido criminal</strong><small>Cooperação e encaminhamento</small></span></label></div></fieldset>
+          <label class="label purpose-label" for="purpose">O que você precisa?</label>
+          <select id="purpose" autocomplete="off">
+            <option value="copia">Pedir cópia de autos ou de peças</option>
+            <option value="processo">Informações do processo</option>
+            <option value="preso">Atendimento à pessoa presa</option>
+            <option value="execucao">Execução penal</option>
+            <option value="localizar">Localizar a unidade responsável</option>
+            <option value="outro">Outro pedido criminal</option>
+          </select>
           <section class="contact-block" aria-labelledby="dest-title">
-            <h3 id="dest-title">Destinatários</h3>
+            <div class="recipient-heading"><h3 id="dest-title">Destinatários</h3><button class="btn jump-draft" id="jump-draft" type="button" hidden>Ver minuta</button></div>
             <p id="contact-hint" class="notice" role="status"></p>
-            <div id="contacts"></div>
+            <div id="contacts" role="group" aria-labelledby="dest-title"></div>
             <div id="guidance" class="guidance" hidden></div>
-            <details id="other-contacts" class="other-contacts" hidden>
-              <summary id="other-heading">Outros e-mails da UF</summary>
-              <p>Consulte a finalidade de cada caixa antes de usar.</p>
-              <div id="source-list"></div>
-            </details>
-            <button class="btn jump-draft" id="jump-draft" type="button" hidden>Revisar a minuta</button>
           </section>
         </div>
         <section class="panel draft-panel" aria-labelledby="draft-title">
@@ -95,7 +91,7 @@
     </section>
     <noscript><p>Ative o JavaScript para usar o gerador local ou <a href="https://www.condege.org.br/portal/servicos/1027/peticionamento-integrado/">consulte o diretório público do CONDEGE</a>.</p></noscript>
   </main>
-  <footer><div class="shell"><span>Ponte Defensorial · Projeto independente</span><span>Versão 0.4.5</span></div></footer>
+  <footer><div class="shell"><span>Ponte Defensorial · Projeto independente</span><span>Versão 0.4.6</span></div></footer>
   <script src="catalogo.js"></script>
   <script src="app.js"></script>
 </body>
